@@ -14,6 +14,10 @@ config/name="The Understory"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Game="*uid://cv8pilhpskv8r"
+
 [display]
 
 window/size/viewport_width=1920
@@ -85,9 +89,17 @@ editor_toggle={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="enemy"
+2d_physics/layer_4="hazard"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity=1800.0
 
 [rendering]
 
