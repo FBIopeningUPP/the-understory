@@ -54,6 +54,7 @@ func _grid():
 
 func _ready() -> void:
 	add_to_group("player")
+	$Hurtbox.hurt.connect(_on_hurt)
 	floor_snap_length = 8
 	spawn_position = global_position
 
@@ -244,7 +245,7 @@ func _after_move() -> void:
 		return
 	if not is_on_floor() or velocity.y < 0:
 		return
-	if state in [State.JUMP, State.FALL, State.WALL_SLIDE, State.CLIMB, State.ATTACK]:
+	if state in [State.JUMP, State.FALL, State.WALL_SLIDE, State.CLIMB]:
 		_set_state(State.IDLE)
 
 func _apply_gravity(delta: float) -> void:
@@ -272,11 +273,17 @@ func _start_attack(step: int = 0) -> void:
 	_combo_step = step
 	_attack_timer = ATTACK_TIME
 	_set_state(State.ATTACK)
+	var box: Hitbox = $AttackHitbox
+	box.position = Vector2(facing * 70, 0)
+	box.active = true
 	var grid = _grid()
 	if grid == null:
 		return
 	var cell: Vector2i = grid.world_to_cell(global_position + Vector2(facing * ATTACK_RANGE, 0))
 	grid.cut(cell)
+
+func _on_hurt(amount: int, from: Vector2) -> void:
+	take_damage(amount, sign(from.x - global_position.x))
 
 func take_damage(amount: int, from_dir: float) -> void:
 	if invulnerable or state == State.DEATH:
@@ -303,6 +310,7 @@ func respawn() -> void:
 	body.visible = true
 	Game.reset_hp()
 	_set_state(State.IDLE)
+	Rooms.reload_room()
 
 func _set_state(next: State) -> void:
 	if state == next:
@@ -311,4 +319,6 @@ func _set_state(next: State) -> void:
 		invulnerable = false
 	if state == State.BLOCK:
 		is_blocking = false
+	if state == State.ATTACK and next != State.ATTACK:
+		$AttackHitbox.active = false
 	state = next

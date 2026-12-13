@@ -97,6 +97,10 @@ editor_toggle={
 2d_physics/layer_2="player"
 2d_physics/layer_3="enemy"
 2d_physics/layer_4="hazard"
+2d_physics/layer_5="player_hitbox"
+2d_physics/layer_6="enemy_hitbox"
+2d_physics/layer_7="player_hurtbox"
+2d_physics/layer_8="enemy_hurtbox"
 
 [physics]
 

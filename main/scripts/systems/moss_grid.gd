@@ -52,7 +52,7 @@ func set_stage(cell: Vector2i, stage: int) -> void:
 func is_climbable(cell: Vector2i) -> bool:
 	return get_stage(cell) >= 4
 	
-func cut(cell: Vector2i) -> bool:
+func cut(cell: Vector2i, by_enemy: bool = false) -> bool:
 	var stage = get_stage(cell)
 	if stage == 0:
 		return false
@@ -60,8 +60,9 @@ func cut(cell: Vector2i) -> bool:
 	cut_cells[cell] = true
 	state_changed.emit(cell, 0)
 	Game.update_grown_count(moss.size())
-	Game.update_cut_count()
-	Game.change_fuel(stage * 3)
+	if not by_enemy:
+		Game.update_cut_count()
+		Game.change_fuel(stage * 3)
 	_add_neighbours(cell)
 	return true
 

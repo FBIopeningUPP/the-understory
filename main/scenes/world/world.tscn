@@ -4,10 +4,15 @@
 [ext_resource type="Script" uid="uid://qmq8x33ji0yh" path="res://scripts/player/player.gd" id="2_player"]
 [ext_resource type="Script" uid="uid://cki6bp2xecaur" path="res://scripts/player/lamp.gd" id="3_lamp"]
 [ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="4_t5ptc"]
 [ext_resource type="PackedScene" path="res://scenes/ui/room_card.tscn" id="5_card"]
+[ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="7_bq33v"]
 
 [sub_resource type="RectangleShape2D" id="player_shape"]
 size = Vector2(60, 120)
+
+[sub_resource type="RectangleShape2D" id="attack_shape"]
+size = Vector2(120, 90)
 
 [node name="World" type="Node2D" unique_id=1440560772]
 script = ExtResource("1_world")
@@ -42,6 +47,25 @@ script = ExtResource("3_lamp")
 color = Color(1, 0.92, 0.78, 1)
 energy = 1.2
 shadow_enabled = true
+
+[node name="Hurtbox" type="Area2D" parent="Player" unique_id=219516219]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_t5ptc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox" unique_id=1753977281]
+shape = SubResource("player_shape")
+
+[node name="AttackHitbox" type="Area2D" parent="Player" unique_id=1895411276]
+position = Vector2(70, 0)
+collision_layer = 16
+collision_mask = 128
+script = ExtResource("7_bq33v")
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackHitbox" unique_id=1016189903]
+shape = SubResource("attack_shape")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1907944589]
 color = Color(0.145, 0.161, 0.212, 1)

@@ -1,10 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://j1j4dr5efhg"]
 
-[ext_resource type="Script" path="res://scripts/rooms/room.gd" id="1_room"]
-[ext_resource type="Script" path="res://scripts/systems/moss_grid.gd" id="2_moss"]
-[ext_resource type="Script" path="res://scripts/systems/moss_renderer.gd" id="3_render"]
-[ext_resource type="Script" path="res://scripts/systems/light_field.gd" id="4_light"]
+[ext_resource type="Script" uid="uid://cqsmdtxbi56w4" path="res://scripts/rooms/room.gd" id="1_room"]
+[ext_resource type="Script" uid="uid://dyran76htodk8" path="res://scripts/systems/moss_grid.gd" id="2_moss"]
+[ext_resource type="Script" uid="uid://bney2lv7arujr" path="res://scripts/systems/moss_renderer.gd" id="3_render"]
+[ext_resource type="Script" uid="uid://d2mrvfdevojqg" path="res://scripts/systems/light_field.gd" id="4_light"]
 [ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="5_door"]
+[ext_resource type="PackedScene" uid="uid://b5kyi38wgdmtv" path="res://scenes/entities/slime.tscn" id="6_slime"]
+[ext_resource type="PackedScene" uid="uid://cpio0d6ftdf1x" path="res://scenes/objects/spikes.tscn" id="7_spikes"]
 
 [sub_resource type="RectangleShape2D" id="ground_shape"]
 size = Vector2(1600, 128)
@@ -18,22 +20,20 @@ size = Vector2(128, 640)
 [sub_resource type="OccluderPolygon2D" id="wall_occ"]
 polygon = PackedVector2Array(-64, -320, 64, -320, 64, 320, -64, 320)
 
-[node name="Act1R02" type="Node2D"]
+[node name="Act1R02" type="Node2D" unique_id=22692441]
 script = ExtResource("1_room")
-epitaph = ""
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=2028316964]
 position = Vector2(0, 448)
-collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1892850225]
 shape = SubResource("ground_shape")
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="Ground"]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Ground" unique_id=981220489]
 occluder = SubResource("ground_occ")
 
-[node name="ColorRect" type="ColorRect" parent="Ground"]
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=38986616]
 offset_left = -800.0
 offset_top = -64.0
 offset_right = 800.0
@@ -41,18 +41,17 @@ offset_bottom = 64.0
 mouse_filter = 2
 color = Color(0.16, 0.18, 0.17, 1)
 
-[node name="Wall" type="StaticBody2D" parent="."]
+[node name="Wall" type="StaticBody2D" parent="." unique_id=2053064013]
 position = Vector2(320, 64)
-collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=2009357341]
 shape = SubResource("wall_shape")
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="Wall"]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Wall" unique_id=321456579]
 occluder = SubResource("wall_occ")
 
-[node name="ColorRect" type="ColorRect" parent="Wall"]
+[node name="ColorRect" type="ColorRect" parent="Wall" unique_id=8400445]
 offset_left = -64.0
 offset_top = -320.0
 offset_right = 64.0
@@ -60,27 +59,58 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.5, 0.5, 0.5, 1)
 
-[node name="Moss" type="Node2D" parent="."]
+[node name="Moss" type="Node2D" parent="." unique_id=914022769]
 script = ExtResource("2_moss")
 starting_cells = Array[Vector2i]([Vector2i(3, 2)])
 
-[node name="MossRenderer" type="Node2D" parent="Moss"]
+[node name="MossRenderer" type="Node2D" parent="Moss" unique_id=136129693]
 script = ExtResource("3_render")
 
-[node name="GrowthTimer" type="Timer" parent="Moss"]
+[node name="GrowthTimer" type="Timer" parent="Moss" unique_id=1796536570]
 
-[node name="LightField" type="Node2D" parent="."]
+[node name="LightField" type="Node2D" parent="." unique_id=485702498]
 script = ExtResource("4_light")
 
-[node name="Spawns" type="Node2D" parent="."]
+[node name="Spawns" type="Node2D" parent="." unique_id=615521862]
 
-[node name="start" type="Marker2D" parent="Spawns"]
+[node name="start" type="Marker2D" parent="Spawns" unique_id=1808993401]
 position = Vector2(400, 320)
 
-[node name="from_r01" type="Marker2D" parent="Spawns"]
+[node name="from_r01" type="Marker2D" parent="Spawns" unique_id=771345641]
 position = Vector2(-520, 320)
 
-[node name="Door" parent="." instance=ExtResource("5_door")]
+[node name="Door" parent="." unique_id=1701163920 instance=ExtResource("5_door")]
 position = Vector2(-610, 320)
 target_room = "act1_r01"
 target_spawn = "from_r02"
+
+[node name="Pruner" parent="." unique_id=1551689426 instance=ExtResource("6_slime")]
+position = Vector2(150, 320)
+variant = 1
+move_speed = 140.0
+tint = Color(0.93, 0.55, 0.25, 1)
+
+[node name="Bloater" parent="." unique_id=340280140 instance=ExtResource("6_slime")]
+position = Vector2(420, 320)
+variant = 2
+max_hp = 6
+move_speed = 45.0
+hop_force = 0.0
+tint = Color(0.72, 0.78, 0.4, 1)
+
+[node name="Spore" parent="." unique_id=1117295266 instance=ExtResource("6_slime")]
+position = Vector2(-300, 200)
+variant = 3
+max_hp = 1
+move_speed = 60.0
+hop_force = 0.0
+tint = Color(0.75, 0.85, 0.55, 1)
+
+[node name="Spikes1" parent="." unique_id=925081729 instance=ExtResource("7_spikes")]
+position = Vector2(0, 372)
+
+[node name="Spikes2" parent="." unique_id=365709956 instance=ExtResource("7_spikes")]
+position = Vector2(-420, 372)
+
+[node name="Spikes3" parent="." unique_id=137803923 instance=ExtResource("7_spikes")]
+position = Vector2(620, 372)

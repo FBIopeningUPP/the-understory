@@ -26,3 +26,7 @@ text = "Cut: 0"
 [node name="GrownLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=558100943]
 layout_mode = 2
 text = "Grown: 0"
+
+[node name="HpLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1697042049]
+layout_mode = 2
+text = "Grown: 0"

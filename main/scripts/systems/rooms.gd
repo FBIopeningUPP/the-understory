@@ -40,3 +40,6 @@ func goto_room(id: String, spawn: String = "start") -> void:
 	current_room.load_data(get_room_data(id))
 	room_changed.emit(id, current_room.epitaph)
 	Save.save_game()
+
+func reload_room() -> void:
+	goto_room(current_id, "start")
