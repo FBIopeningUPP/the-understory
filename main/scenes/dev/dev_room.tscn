@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dyran76htodk8" path="res://scripts/systems/moss_grid.gd" id="3_moss"]
 [ext_resource type="Script" uid="uid://bney2lv7arujr" path="res://scripts/systems/moss_renderer.gd" id="4_render"]
 [ext_resource type="Script" uid="uid://d2mrvfdevojqg" path="res://scripts/systems/light_field.gd" id="5_light"]
-[ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://scenes/ui/hud.tscn" id="6_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0d5yn"]
 size = Vector2(973, 128)
