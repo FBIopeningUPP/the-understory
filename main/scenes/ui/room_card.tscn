@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/room_card.gd" id="1_card"]
+[ext_resource type="FontFile" path="res://assets/fonts/EB_Garamond/static/EBGaramond-Regular.ttf" id="2_font"]
+
+[node name="RoomCard" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_card")
+
+[node name="Label" type="Label" parent="."]
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 200.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.847, 0.82, 0.769, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 48
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1

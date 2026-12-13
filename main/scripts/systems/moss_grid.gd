@@ -10,7 +10,6 @@ const GROWTH_THRESHOLD: float = .35
 	Vector2i(2, 2)
 ]
 
-@export var light_field_path: NodePath = NodePath("../LightField")
 @export var debug_scan_bounds: Rect2i = Rect2i(
 	Vector2i(-2, -2),
 	Vector2i(6, 8)
@@ -19,10 +18,11 @@ var moss: Dictionary = {}
 var frontier: Dictionary = {}
 var cut_cells: Dictionary = {}
 var _solid_cache: Dictionary = {}
-@onready var light_field = get_node(light_field_path)
+var light_field: Node = null
 @onready var growth_timer: Timer = $GrowthTimer
 
 func _ready() -> void:
+	add_to_group("moss_grid")
 	var renderer = get_node("MossRenderer")
 	renderer.grid = self
 	state_changed.connect(renderer._on_stage_changed)
@@ -109,6 +109,10 @@ func is_mossable(cell: Vector2i) -> bool:
 	return false
 
 func _on_growth_tick() -> void:
+	if light_field == null or not is_instance_valid(light_field):
+		light_field = get_tree().get_first_node_in_group("light_field")
+		if light_field == null:
+			return
 	for cell in moss.keys().duplicate():
 		var stage = get_stage(cell)
 		if stage >= MAX_STAGE:
@@ -145,6 +149,7 @@ func to_room_data() -> RoomData:
 	var data := RoomData.new()
 	data.room_id = Game.current_room
 	data.moss = moss.duplicate()
+	data.visited = true
 	for cell in cut_cells:
 		data.cut_cells.append(cell)
 	return data
@@ -156,6 +161,10 @@ func load_room(data: RoomData) -> void:
 	_solid_cache.clear()
 	for cell in data.moss:
 		moss[cell] = data.moss[cell]
+	if not data.visited:
+		for cell in starting_cells:
+			moss[cell] = 1
+		data.visited = true
 	for cell in data.cut_cells:
 		cut_cells[cell] = true
 	for cell in moss.keys().duplicate():

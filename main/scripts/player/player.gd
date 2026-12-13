@@ -28,8 +28,6 @@ const DEATH_TIME := 1
 
 enum State {IDLE, RUN, JUMP, FALL, ROLL, ATTACK, BLOCK, HURT, WALL_SLIDE, CLIMB, DEATH}
 
-@export var moss_grid_path: NodePath = NodePath("../Moss")
-@onready var moss_grid = get_node(moss_grid_path)
 @onready var lamp = $Lamp
 @onready var body: ColorRect = $ColorRect
 
@@ -51,7 +49,11 @@ var _hurt_timer := 0.0
 var _invuln_timer := 0.0
 var _death_timer := 0.0
 
+func _grid():
+	return get_tree().get_first_node_in_group("moss_grid")
+
 func _ready() -> void:
+	add_to_group("player")
 	floor_snap_length = 8
 	spawn_position = global_position
 
@@ -139,8 +141,11 @@ func _state_air(delta: float) -> void:
 		_do_jump()
 		return
 	if _wall_dir() != 0 and velocity.y > 0:
-		var cell: Vector2i = moss_grid.world_to_cell(global_position + Vector2(_wall_dir() * 60, 0))
-		if moss_grid.is_climbable(cell):
+		var grid = _grid()
+		if grid == null:
+			return
+		var cell: Vector2i = grid.world_to_cell(global_position + Vector2(_wall_dir() * 60, 0))
+		if grid.is_climbable(cell):
 			_set_state(State.CLIMB)
 			return
 		_set_state(State.WALL_SLIDE)
@@ -212,8 +217,11 @@ func _state_climb(_delta: float) -> void:
 	if wall == 0:
 		_set_state(State.FALL)
 		return
-	var cell: Vector2i = moss_grid.world_to_cell(global_position + Vector2(wall * 60, 0))
-	if not moss_grid.is_climbable(cell):
+	var grid = _grid()
+	if grid == null:
+		return
+	var cell: Vector2i = grid.world_to_cell(global_position + Vector2(wall * 60, 0))
+	if not grid.is_climbable(cell):
 		_set_state(State.FALL)
 		return
 	
@@ -264,8 +272,11 @@ func _start_attack(step: int = 0) -> void:
 	_combo_step = step
 	_attack_timer = ATTACK_TIME
 	_set_state(State.ATTACK)
-	var cell: Vector2i = moss_grid.world_to_cell(global_position + Vector2(facing * ATTACK_RANGE, 0))
-	moss_grid.cut(cell)
+	var grid = _grid()
+	if grid == null:
+		return
+	var cell: Vector2i = grid.world_to_cell(global_position + Vector2(facing * ATTACK_RANGE, 0))
+	grid.cut(cell)
 
 func take_damage(amount: int, from_dir: float) -> void:
 	if invulnerable or state == State.DEATH:

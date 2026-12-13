@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/systems/moss_grid.gd" id="2_moss"]
+[ext_resource type="Script" path="res://scripts/systems/moss_renderer.gd" id="3_render"]
+[ext_resource type="Script" path="res://scripts/systems/light_field.gd" id="4_light"]
+[ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="5_door"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(1600, 128)
+
+[sub_resource type="OccluderPolygon2D" id="ground_occ"]
+polygon = PackedVector2Array(-800, -64, 800, -64, 800, 64, -800, 64)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(128, 640)
+
+[sub_resource type="OccluderPolygon2D" id="wall_occ"]
+polygon = PackedVector2Array(-64, -320, 64, -320, 64, 320, -64, 320)
+
+[node name="Act1R02" type="Node2D"]
+script = ExtResource("1_room")
+epitaph = ""
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 448)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Ground"]
+occluder = SubResource("ground_occ")
+
+[node name="ColorRect" type="ColorRect" parent="Ground"]
+offset_left = -800.0
+offset_top = -64.0
+offset_right = 800.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.16, 0.18, 0.17, 1)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(320, 64)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("wall_shape")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Wall"]
+occluder = SubResource("wall_occ")
+
+[node name="ColorRect" type="ColorRect" parent="Wall"]
+offset_left = -64.0
+offset_top = -320.0
+offset_right = 64.0
+offset_bottom = 320.0
+mouse_filter = 2
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Moss" type="Node2D" parent="."]
+script = ExtResource("2_moss")
+starting_cells = Array[Vector2i]([Vector2i(3, 2)])
+
+[node name="MossRenderer" type="Node2D" parent="Moss"]
+script = ExtResource("3_render")
+
+[node name="GrowthTimer" type="Timer" parent="Moss"]
+
+[node name="LightField" type="Node2D" parent="."]
+script = ExtResource("4_light")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(400, 320)
+
+[node name="from_r01" type="Marker2D" parent="Spawns"]
+position = Vector2(-520, 320)
+
+[node name="Door" parent="." instance=ExtResource("5_door")]
+position = Vector2(-610, 320)
+target_room = "act1_r01"
+target_spawn = "from_r02"

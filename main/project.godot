@@ -17,6 +17,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Game="*res://scripts/systems/game.gd"
+Save="*res://scripts/systems/save_manager.gd"
+Rooms="*res://scripts/systems/rooms.gd"
 
 [display]
 

@@ -13,6 +13,7 @@ var fuel: float :
 		return Game.fuel
 
 func _ready() -> void:
+	add_to_group("lamp")
 	point_light.texture = _create_light_texture()
 	_update_light()
 

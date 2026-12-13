@@ -3,7 +3,8 @@ class_name RoomData extends Resource
 @export var room_id: String = ""
 @export var moss: Dictionary = {} 
 @export var cut_cells: Array[Vector2i] = []
-@export var spawn_points: Dictionary = {} 
+@export var spawn_points: Dictionary = {}
+@export var visited: bool = false
 
 func to_dict() -> Dictionary:
 	var moss_data: Dictionary = {}
@@ -23,12 +24,14 @@ func to_dict() -> Dictionary:
 		"room_id": room_id,
 		"moss": moss_data,
 		"cut_cells": cut_data,
-		"spawn_points": spawn_data
+		"spawn_points": spawn_data,
+		"visited": visited
 	}
 
 static func from_dict(data: Dictionary) -> RoomData:
 	var room := RoomData.new()
 	room.room_id = data.get("room_id", "")
+	room.visited = bool(data.get("visited", false))
 
 	var moss_data: Dictionary = data.get("moss", {})
 	for key in moss_data:

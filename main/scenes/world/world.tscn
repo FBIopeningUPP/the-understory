@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bd57edcm2hek6"]
+
+[ext_resource type="Script" uid="uid://dcgbyv3rrllb5" path="res://scripts/world/world.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://qmq8x33ji0yh" path="res://scripts/player/player.gd" id="2_player"]
+[ext_resource type="Script" uid="uid://cki6bp2xecaur" path="res://scripts/player/lamp.gd" id="3_lamp"]
+[ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/room_card.tscn" id="5_card"]
+
+[sub_resource type="RectangleShape2D" id="player_shape"]
+size = Vector2(60, 120)
+
+[node name="World" type="Node2D" unique_id=1440560772]
+script = ExtResource("1_world")
+
+[node name="RoomHolder" type="Node2D" parent="." unique_id=1495327306]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=596623210]
+position = Vector2(0, 200)
+collision_layer = 2
+floor_snap_length = 8.0
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=382151075]
+shape = SubResource("player_shape")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=563615108]
+offset_left = -30.0
+offset_top = -60.0
+offset_right = 30.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.81, 0.81, 0.81, 1)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1848296688]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+
+[node name="Lamp" type="Node2D" parent="Player" unique_id=631893893]
+script = ExtResource("3_lamp")
+
+[node name="PointLight2D" type="PointLight2D" parent="Player/Lamp" unique_id=427273939]
+color = Color(1, 0.92, 0.78, 1)
+energy = 1.2
+shadow_enabled = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1907944589]
+color = Color(0.145, 0.161, 0.212, 1)
+
+[node name="HUD" parent="." unique_id=2105051258 instance=ExtResource("4_hud")]
+
+[node name="RoomCard" parent="." unique_id=990592992 instance=ExtResource("5_card")]
