@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cssu6nluli2xi"]
+
+[ext_resource type="Script" uid="uid://b5vfr0teth3hi" path="res://scripts/ui/hud.gd" id="1_rbyyf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=771234650]
+script = ExtResource("1_rbyyf")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1443890217]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 150.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2013884471]
+layout_mode = 2
+
+[node name="FuelBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=933745812]
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+value = 100.0
+
+[node name="CutLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1629043775]
+layout_mode = 2
+text = "Cut: 0"
+
+[node name="GrownLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=558100943]
+layout_mode = 2
+text = "Grown: 0"

@@ -1,9 +1,23 @@
 [gd_scene format=3 uid="uid://cqah3gq6vakxy"]
 
 [ext_resource type="Script" uid="uid://qmq8x33ji0yh" path="res://scripts/player/player.gd" id="1_ok0sn"]
+[ext_resource type="Script" uid="uid://cki6bp2xecaur" path="res://scripts/player/lamp.gd" id="2_lamp"]
+[ext_resource type="Script" uid="uid://dyran76htodk8" path="res://scripts/systems/moss_grid.gd" id="3_moss"]
+[ext_resource type="Script" uid="uid://bney2lv7arujr" path="res://scripts/systems/moss_renderer.gd" id="4_render"]
+[ext_resource type="Script" uid="uid://d2mrvfdevojqg" path="res://scripts/systems/light_field.gd" id="5_light"]
+[ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://ui/hud.tscn" id="6_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0d5yn"]
-size = Vector2(512, 128)
+size = Vector2(973, 128)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_iou73"]
+polygon = PackedVector2Array(-717, -64, 256, -64, 256, 64, -717, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(128, 768)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wall"]
+polygon = PackedVector2Array(-64, -384, 64, -384, 64, 384, -64, 384)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ok0sn"]
 size = Vector2(60, 120)
@@ -15,15 +29,36 @@ position = Vector2(0, 400)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1840444334]
+position = Vector2(-230.5, 0)
 shape = SubResource("RectangleShape2D_0d5yn")
 
 [node name="ColorRect" type="ColorRect" parent="Platform" unique_id=987519187]
-offset_left = -256.0
+offset_left = -716.0
 offset_top = -64.0
 offset_right = 256.0
 offset_bottom = 64.0
 mouse_filter = 2
 color = Color(0.16, 0.18, 0.17, 1)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Platform" unique_id=338788120]
+occluder = SubResource("OccluderPolygon2D_iou73")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1427109896]
+position = Vector2(320, 384)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1197914032]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ColorRect" type="ColorRect" parent="Wall" unique_id=422866562]
+offset_left = -64.0
+offset_top = -384.0
+offset_right = 64.0
+offset_bottom = 384.0
+mouse_filter = 2
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Wall" unique_id=1772884419]
+occluder = SubResource("OccluderPolygon2D_wall")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=435995764]
 position = Vector2(0, 200)
@@ -42,4 +77,29 @@ mouse_filter = 2
 color = Color(0.81, 0.81, 0.81, 1)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=913802219]
+zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
+
+[node name="Lamp" type="Node2D" parent="Player" unique_id=1149556477]
+script = ExtResource("2_lamp")
+
+[node name="PointLight2D" type="PointLight2D" parent="Player/Lamp" unique_id=1872209762]
+color = Color(1, 0.92, 0.78, 1)
+energy = 1.2
+shadow_enabled = true
+
+[node name="Moss" type="Node2D" parent="." unique_id=980898712]
+script = ExtResource("3_moss")
+
+[node name="MossRenderer" type="Node2D" parent="Moss" unique_id=1314393113]
+script = ExtResource("4_render")
+
+[node name="GrowthTimer" type="Timer" parent="Moss" unique_id=1125735490]
+
+[node name="LightField" type="Node2D" parent="." unique_id=1564762154]
+script = ExtResource("5_light")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=956621879]
+color = Color(0.145, 0.161, 0.212, 1)
+
+[node name="HUD" parent="." unique_id=2068100682 instance=ExtResource("6_hud")]

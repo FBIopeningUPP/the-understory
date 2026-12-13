@@ -1,0 +1,163 @@
+class_name MossGrid
+extends Node2D
+
+signal state_changed(cell: Vector2i, stage: int)
+
+const MAX_STAGE: int = 5
+const GROWTH_THRESHOLD: float = .35
+
+@export var starting_cells: Array[Vector2i] = [
+	Vector2i(2, 2)
+]
+
+@export var light_field_path: NodePath = NodePath("../LightField")
+@export var debug_scan_bounds: Rect2i = Rect2i(
+	Vector2i(-2, -2),
+	Vector2i(6, 8)
+)
+var moss: Dictionary = {}
+var frontier: Dictionary = {}
+var cut_cells: Dictionary = {}
+var _solid_cache: Dictionary = {}
+@onready var light_field = get_node(light_field_path)
+@onready var growth_timer: Timer = $GrowthTimer
+
+func _ready() -> void:
+	var renderer = get_node("MossRenderer")
+	renderer.grid = self
+	state_changed.connect(renderer._on_stage_changed)
+	growth_timer.timeout.connect(_on_growth_tick)
+	growth_timer.wait_time = .25
+	growth_timer.one_shot = false
+	growth_timer.process_callback = Timer.TIMER_PROCESS_PHYSICS
+	for cell in starting_cells:
+		set_stage(cell, 1)
+	growth_timer.start()
+
+func get_stage(cell: Vector2i) -> int:
+	return int(moss.get(cell, 0))
+
+func set_stage(cell: Vector2i, stage: int) -> void:
+	stage = clampi(stage, 0, MAX_STAGE)
+	if stage == 0:
+		moss.erase(cell)
+	else:
+		moss[cell] = stage
+		frontier.erase(cell)
+	state_changed.emit(cell, stage)
+	Game.update_grown_count(moss.size())
+	if stage > 0:
+		_add_neighbours(cell)
+
+func is_climbable(cell: Vector2i) -> bool:
+	return get_stage(cell) >= 4
+	
+func cut(cell: Vector2i) -> bool:
+	var stage = get_stage(cell)
+	if stage == 0:
+		return false
+	moss.erase(cell)
+	cut_cells[cell] = true
+	state_changed.emit(cell, 0)
+	Game.update_grown_count(moss.size())
+	Game.update_cut_count()
+	Game.change_fuel(stage * 3)
+	_add_neighbours(cell)
+	return true
+
+func _add_neighbours(cell: Vector2i) -> void:
+	var directions = [
+		Vector2i.UP,
+		Vector2i.DOWN,
+		Vector2i.LEFT,
+		Vector2i.RIGHT
+	]
+	for direction in directions:
+		var neighbour = cell + direction
+		if get_stage(neighbour) == 0 and not cut_cells.has(neighbour):
+			frontier[neighbour] = true
+
+func cell_to_world(cell: Vector2i) -> Vector2:
+	return (Vector2(cell) + Vector2(0.5, 0.5)) * Game.TILE
+
+func world_to_cell(position: Vector2) -> Vector2i:
+	return Vector2i(
+		floori(position.x / Game.TILE),
+		floori(position.y / Game.TILE)
+	)
+
+func _is_solid_cell(cell: Vector2i) -> bool:
+	if _solid_cache.has(cell):
+		return _solid_cache[cell]
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = cell_to_world(cell)
+	query.collision_mask = 1
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	
+	var result := get_world_2d().direct_space_state.intersect_point(query, 1)
+	var solid := not result.is_empty()
+	_solid_cache[cell] = solid
+	return solid
+
+func is_mossable(cell: Vector2i) -> bool:
+	if _is_solid_cell(cell):
+		return false
+	for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		if _is_solid_cell(cell + d):
+			return true
+	return false
+
+func _on_growth_tick() -> void:
+	for cell in moss.keys().duplicate():
+		var stage = get_stage(cell)
+		if stage >= MAX_STAGE:
+			continue
+		if not is_mossable(cell):
+			continue
+		if light_field.sample(cell) >= GROWTH_THRESHOLD:
+			set_stage(cell, stage + 1)
+	for cell in frontier.keys().duplicate():
+		if not is_mossable(cell):
+			continue
+		if light_field.sample(cell) < GROWTH_THRESHOLD:
+			continue
+		set_stage(cell, 1)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F3:
+			var total = 0
+			for x in range(
+				debug_scan_bounds.position.x,
+				debug_scan_bounds.end.x
+			):
+				for y in range(
+					debug_scan_bounds.position.y,
+					debug_scan_bounds.end.y
+				):
+					if _is_solid_cell(Vector2i(x, y)):
+						total += 1
+			print("Cut cells: ", cut_cells.size(),
+				" / Mossable cells: ", total)
+
+func to_room_data() -> RoomData:
+	var data := RoomData.new()
+	data.room_id = Game.current_room
+	data.moss = moss.duplicate()
+	for cell in cut_cells:
+		data.cut_cells.append(cell)
+	return data
+
+func load_room(data: RoomData) -> void:
+	moss.clear()
+	cut_cells.clear()
+	frontier.clear()
+	_solid_cache.clear()
+	for cell in data.moss:
+		moss[cell] = data.moss[cell]
+	for cell in data.cut_cells:
+		cut_cells[cell] = true
+	for cell in moss.keys().duplicate():
+		_add_neighbours(cell)
+	get_node("MossRenderer").queue_redraw()
