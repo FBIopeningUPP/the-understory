@@ -11,6 +11,17 @@ var current_room: String = ""
 var cut_count: int = 0
 var grown_count: int = 0
 
+var max_hp: int = 5
+var hp: int = 5
+
+func damage(amount: int) -> void:
+	hp = maxi(hp - amount, 0)
+	stats_changed.emit()
+
+func reset_hp() -> void:
+	hp = max_hp
+	stats_changed.emit()
+
 func change_fuel(amount: float) -> void:
 	var new_fuel = clampf(fuel + amount, 0, 100)
 	if is_equal_approx(new_fuel, fuel):
