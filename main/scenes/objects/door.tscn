@@ -1,20 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://boyugvy1c3u2"]
 
-[ext_resource type="Script" path="res://scripts/objects/door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://wnhle8s3amhw" path="res://scripts/objects/door.gd" id="1_door"]
 
 [sub_resource type="RectangleShape2D" id="door_shape"]
 size = Vector2(64, 128)
 
-[node name="Door" type="Area2D"]
+[node name="Door" type="Area2D" unique_id=1882334932]
 collision_layer = 0
 collision_mask = 2
-monitoring = true
 script = ExtResource("1_door")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1069804599]
 shape = SubResource("door_shape")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1180404697]
 offset_left = -8.0
 offset_top = -64.0
 offset_right = 8.0

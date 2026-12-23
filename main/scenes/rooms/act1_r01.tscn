@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://dyran76htodk8" path="res://scripts/systems/moss_grid.gd" id="2_moss"]
 [ext_resource type="Script" uid="uid://bney2lv7arujr" path="res://scripts/systems/moss_renderer.gd" id="3_render"]
 [ext_resource type="Script" uid="uid://d2mrvfdevojqg" path="res://scripts/systems/light_field.gd" id="4_light"]
-[ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="5_door"]
-[ext_resource type="PackedScene" uid="uid://b5kyi38wgdmtv" path="res://scenes/entities/slime.tscn" id="6_slime"]
+[ext_resource type="PackedScene" uid="uid://boyugvy1c3u2" path="res://scenes/objects/door.tscn" id="5_door"]
+[ext_resource type="PackedScene" uid="uid://livkhmilcu7r" path="res://scenes/entities/slime.tscn" id="6_slime"]
 
 [sub_resource type="RectangleShape2D" id="ground_shape"]
 size = Vector2(1280, 128)
@@ -84,6 +84,7 @@ target_room = "act1_r02"
 
 [node name="Slime" parent="." unique_id=630435661 instance=ExtResource("6_slime")]
 position = Vector2(-250, 320)
+variant = null
 max_hp = null
 move_speed = null
 hop_force = null
@@ -91,7 +92,6 @@ aggro_range = null
 patrol_range = null
 contact_damage = null
 tint = null
-variant = null
 prune_range = null
 prune_cooldown = null
 spore_count = null

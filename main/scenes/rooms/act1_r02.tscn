@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://dyran76htodk8" path="res://scripts/systems/moss_grid.gd" id="2_moss"]
 [ext_resource type="Script" uid="uid://bney2lv7arujr" path="res://scripts/systems/moss_renderer.gd" id="3_render"]
 [ext_resource type="Script" uid="uid://d2mrvfdevojqg" path="res://scripts/systems/light_field.gd" id="4_light"]
-[ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="5_door"]
-[ext_resource type="PackedScene" uid="uid://b5kyi38wgdmtv" path="res://scenes/entities/slime.tscn" id="6_slime"]
-[ext_resource type="PackedScene" uid="uid://cpio0d6ftdf1x" path="res://scenes/objects/spikes.tscn" id="7_spikes"]
+[ext_resource type="PackedScene" uid="uid://boyugvy1c3u2" path="res://scenes/objects/door.tscn" id="5_door"]
+[ext_resource type="PackedScene" uid="uid://livkhmilcu7r" path="res://scenes/entities/slime.tscn" id="6_slime"]
+[ext_resource type="PackedScene" uid="uid://d17wdsq4up5nr" path="res://scenes/objects/spikes.tscn" id="7_spikes"]
 
 [sub_resource type="RectangleShape2D" id="ground_shape"]
 size = Vector2(1600, 128)

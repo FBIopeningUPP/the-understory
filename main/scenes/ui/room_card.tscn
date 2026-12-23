@@ -1,21 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cgappgp7d0l3x"]
 
-[ext_resource type="Script" path="res://scripts/ui/room_card.gd" id="1_card"]
-[ext_resource type="FontFile" path="res://assets/fonts/EB_Garamond/static/EBGaramond-Regular.ttf" id="2_font"]
+[ext_resource type="Script" uid="uid://cilbooosl22ok" path="res://scripts/ui/room_card.gd" id="1_card"]
+[ext_resource type="FontFile" uid="uid://8dkh4yf4vj8l" path="res://assets/fonts/EB_Garamond/static/EBGaramond-Regular.ttf" id="2_font"]
 
-[node name="RoomCard" type="CanvasLayer"]
+[node name="RoomCard" type="CanvasLayer" unique_id=701985312]
 layer = 2
 script = ExtResource("1_card")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1216781781]
+anchors_preset = 10
 anchor_right = 1.0
 offset_top = 120.0
 offset_bottom = 200.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.847, 0.82, 0.769, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 48
-text = ""
 horizontal_alignment = 1
 vertical_alignment = 1

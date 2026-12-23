@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://livkhmilcu7r"]
 
-[ext_resource type="Script" path="res://scripts/entities/slime.gd" id="1_slime"]
-[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
-[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="3_hit"]
+[ext_resource type="Script" uid="uid://cdu61ku2mk1kg" path="res://scripts/entities/slime.gd" id="1_slime"]
+[ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+[ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="3_hit"]
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(80, 60)
@@ -13,15 +13,14 @@ size = Vector2(80, 60)
 [sub_resource type="RectangleShape2D" id="hit_shape"]
 size = Vector2(84, 64)
 
-[node name="Slime" type="CharacterBody2D"]
+[node name="Slime" type="CharacterBody2D" unique_id=1608060783]
 collision_layer = 4
-collision_mask = 1
 script = ExtResource("1_slime")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1894076648]
 shape = SubResource("body_shape")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1624178344]
 offset_left = -40.0
 offset_top = -30.0
 offset_right = 40.0
@@ -29,22 +28,19 @@ offset_bottom = 30.0
 mouse_filter = 2
 color = Color(0.62, 0.86, 0.35, 1)
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1125025120]
 collision_layer = 128
 collision_mask = 0
 monitoring = false
-monitorable = true
 script = ExtResource("2_hurt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1468767868]
 shape = SubResource("hurt_shape")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=198656675]
 collision_layer = 32
 collision_mask = 64
 script = ExtResource("3_hit")
-damage = 1
-active = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=949457870]
 shape = SubResource("hit_shape")
