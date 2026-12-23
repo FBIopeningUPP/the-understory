@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bj7wl2ampl3xq"]
+
+[ext_resource type="Texture2D" uid="uid://6ebwl6rur214" path="res://icon.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://u73vmf8k0w3e" path="res://scripts/objects/wall_lamp.gd" id="1_o1l1r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lamp"]
+radius = 64.0
+
+[node name="WallLamp" type="Area2D" unique_id=1688721137]
+script = ExtResource("1_o1l1r")
+lamp_id = null
+inscription = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1288595143]
+modulate = Color(0.35, 0.35, 0.35, 1)
+texture = ExtResource("1_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=958555961]
+shape = SubResource("CircleShape2D_lamp")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=706015884]
+enabled = false
+color = Color(1, 0.702, 0.42, 1)
+energy = 1.2
+texture_scale = 2.0
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1555468965]
+visible = false
+offset_left = -40.0
+offset_top = -128.0
+offset_right = 40.0
+offset_bottom = -96.0
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1

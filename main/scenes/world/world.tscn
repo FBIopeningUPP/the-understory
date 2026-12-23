@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://scenes/ui/hud.tscn" id="4_hud"]
 [ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="4_t5ptc"]
 [ext_resource type="PackedScene" uid="uid://cgappgp7d0l3x" path="res://scenes/ui/room_card.tscn" id="5_card"]
+[ext_resource type="Shader" uid="uid://dvyhxo5pq45ns" path="res://shaders/act_palette.gdshader" id="8_palette"]
 [ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="7_bq33v"]
 
 [sub_resource type="RectangleShape2D" id="player_shape"]
@@ -13,6 +14,9 @@ size = Vector2(60, 120)
 
 [sub_resource type="RectangleShape2D" id="attack_shape"]
 size = Vector2(120, 90)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
+shader = ExtResource("8_palette")
 
 [node name="World" type="Node2D" unique_id=1440560772]
 script = ExtResource("1_world")
@@ -70,6 +74,20 @@ shape = SubResource("attack_shape")
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1907944589]
 color = Color(0.145, 0.161, 0.212, 1)
 
+[node name="PaletteLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="PaletteRect" type="ColorRect" parent="PaletteLayer"]
+material = SubResource("ShaderMaterial_palette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="HUD" parent="." unique_id=2105051258 instance=ExtResource("4_hud")]
+layer = 10
 
 [node name="RoomCard" parent="." unique_id=990592992 instance=ExtResource("5_card")]
+layer = 12

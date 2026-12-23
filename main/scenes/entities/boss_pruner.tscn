@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b0ssprunerx1"]
+
+[ext_resource type="Script" uid="uid://cag3j0i7m2m4d" path="res://scripts/entities/boss_pruner.gd" id="1_boss"]
+[ext_resource type="Texture2D" uid="uid://cyfwqkuxlgxu8" path="res://assets/art/mossy_cavern/slimes/SlimeGreen/SlimeBasic_00000.png" id="2_sprite"]
+[ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="3_hurt"]
+[ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="4_hit"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(700, 400)
+
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(420, 220)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(700, 400)
+
+[sub_resource type="RectangleShape2D" id="moss_cut_shape"]
+size = Vector2(600, 128)
+
+[node name="BossPruner" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_boss")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.62, 0.72, 0.66, 1)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body_shape")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("4_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(380, 0)
+shape = SubResource("hit_shape")
+disabled = true
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("hurt_shape")
+
+[node name="MossCutArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MossCutArea"]
+position = Vector2(260, 140)
+shape = SubResource("moss_cut_shape")

@@ -2,6 +2,7 @@ extends Node
 
 signal fuel_changed(value: float)
 signal stats_changed
+signal inscription_requested(text: String)
 
 const TILE: int = 128
 
@@ -13,6 +14,7 @@ var grown_count: int = 0
 
 var max_hp: int = 5
 var hp: int = 5
+var lit_lamps: Array[String] = []
 
 func damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
@@ -38,3 +40,13 @@ func update_grown_count(amount: int) -> void:
 func update_cut_count() -> void:
 	cut_count += 1
 	stats_changed.emit()
+
+func is_lamp_lit(lamp_id: String) -> bool:
+	return lamp_id and lit_lamps
+
+func light_lamp(lamp_id: String) -> void:
+	if not lamp_id in lit_lamps:
+		lit_lamps.append(lamp_id)
+
+func show_inscription(text: String) -> void:
+	inscription_requested.emit(text)

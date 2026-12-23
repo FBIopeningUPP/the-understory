@@ -1,5 +1,17 @@
 extends Node2D
 
+const ACT_PALETTES := {
+	1: Color("#0d1a12"),
+	2: Color("#1c1408"),
+	3: Color("#08080a"),
+	4: Color("#2b1416"),
+}
+
+func set_act_palette(act: int) -> void:
+	var rect := $PaletteLayer/PaletteRect as ColorRect
+	var mat := rect.material as ShaderMaterial
+	mat.set_shader_parameter("act_int", ACT_PALETTES.get(act, ACT_PALETTES[1]))
+
 func _ready() -> void:
 	Rooms.set_holder($RoomHolder)
 	Save.load_game()
