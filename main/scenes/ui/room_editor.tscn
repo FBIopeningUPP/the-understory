@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b71404ttfyi85"]
+
+[ext_resource type="Script" uid="uid://ctqvku25uncqw" path="res://scripts/ui/room_editor.gd" id="1_editor"]
+
+[node name="RoomEditor" type="CanvasLayer"]
+visible = false
+layer = 20
+script = ExtResource("1_editor")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 520.0
+offset_bottom = 60.0
+
+[node name="HBox" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="ModeLabel" type="Label" parent="Panel/HBox"]
+layout_mode = 2
+text = "EDITOR [F1]"
+
+[node name="MossBtn" type="Button" parent="Panel/HBox"]
+layout_mode = 2
+text = "Moss"
+
+[node name="LampBtn" type="Button" parent="Panel/HBox"]
+layout_mode = 2
+text = "Lamp"
+
+[node name="SlimeBtn" type="Button" parent="Panel/HBox"]
+layout_mode = 2
+text = "Slime"
+
+[node name="EraseBtn" type="Button" parent="Panel/HBox"]
+layout_mode = 2
+text = "Erase"
+
+[node name="SaveBtn" type="Button" parent="Panel/HBox"]
+layout_mode = 2
+text = "Save"
+
+[node name="SeedInput" type="LineEdit" parent="Panel/HBox"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+placeholder_text = "Seed..."
+
+[node name="GenBtn" type="Button" parent="Panel/HBox"]
+layout_mode = 2
+text = "Generate"

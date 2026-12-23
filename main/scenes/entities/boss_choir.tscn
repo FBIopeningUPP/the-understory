@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://choirboss1x2"]
+
+[ext_resource type="Script" uid="uid://bxb54ffqfnoo7" path="res://scripts/entities/boss_choir.gd" id="1_choir"]
+[ext_resource type="AudioStream" uid="uid://cn1iuprwoxm3e" path="res://assets/audio/sfx/rpg/metalPot1.ogg" id="2_bell"]
+
+[node name="BossChoir" type="Node2D"]
+script = ExtResource("1_choir")
+
+[node name="BellTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SnuffTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="BellPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_bell")

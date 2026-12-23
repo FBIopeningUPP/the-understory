@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cxp0gdpfysnyb"]
+
+[ext_resource type="Script" uid="uid://7y2e12jcrv4p" path="res://scripts/entities/boss_first_warden.gd" id="1_warden"]
+[ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
+[ext_resource type="Texture2D" uid="uid://6ebwl6rur214" path="res://icon.svg" id="3_heart"]
+
+[sub_resource type="CircleShape2D" id="heart_shape"]
+radius = 64.0
+
+[node name="BossFirstWarden" type="Node2D"]
+script = ExtResource("1_warden")
+
+[node name="ReclaimTimer" type="Timer" parent="."]
+autostart = false
+
+[node name="Heart" type="Area2D" parent="."]
+position = Vector2(0, -640)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Heart"]
+modulate = Color(0.9, 0.45, 0.45, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_heart")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart"]
+shape = SubResource("heart_shape")

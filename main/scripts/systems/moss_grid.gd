@@ -66,6 +66,13 @@ func cut(cell: Vector2i, by_enemy: bool = false) -> bool:
 	_add_neighbours(cell)
 	return true
 
+func cut_moss_in_rect(rect: Rect2) -> void:
+	var top_left := world_to_cell(rect.position)
+	var bottom_right := world_to_cell(rect.end)
+	for x in range(top_left.x, bottom_right.x + 1):
+		for y in range(top_left.y, bottom_right.y + 1):
+			cut(Vector2i(x, y), true)
+
 func _add_neighbours(cell: Vector2i) -> void:
 	var directions = [
 		Vector2i.UP,
