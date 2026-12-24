@@ -1,6 +1,12 @@
 extends Node
 
-const PATH := "user://save.json"
+var current_slot: int = 0
+
+func get_slot_path(slot:int =current_slot) -> String:
+	return "user://save_%d.json" % slot
+	
+func slot_exists(slot: int) -> bool:
+	return FileAccess.file_exists(get_slot_path(slot))
 
 func save_game() -> void:
 	var payload := {
@@ -13,14 +19,14 @@ func save_game() -> void:
 	}
 	for id in Rooms.data:
 		payload.rooms[id] = Rooms.data[id].to_dict()
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	var f := FileAccess.open(get_slot_path(), FileAccess.WRITE)
 	f.store_string(JSON.stringify(payload))
 	f.close()
 
 func load_game() -> bool:
-	if not FileAccess.file_exists(PATH):
+	if not FileAccess.file_exists(get_slot_path()):
 		return false
-	var f := FileAccess.open(PATH, FileAccess.READ)
+	var f := FileAccess.open(get_slot_path(), FileAccess.READ)
 	var payload = JSON.parse_string(f.get_as_text())
 	f.close()
 	

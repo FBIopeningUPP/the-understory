@@ -11,7 +11,7 @@ func _ready() -> void:
 	Game.stats_changed.connect(_update_stats)
 	Game.inscription_requested.connect(_show_inscription)
 	inscription_label.modulate = 0
-	
+	Game.settings_changed.connect(_update_stats)
 	_update_fuel(Game.fuel)
 	_update_stats()
 	
@@ -22,6 +22,7 @@ func _update_stats() -> void:
 	cut_label.text = "Cut: %d" % Game.cut_count
 	grown_label.text = "Grown: %d" % Game.grown_count
 	hp_label.text = "HP %d/%d" % [Game.hp, Game.max_hp]
+	cut_label.visible = Game.cut_counter_always_visible
 
 func _show_inscription(text: String) -> void:
 	inscription_label.text = text

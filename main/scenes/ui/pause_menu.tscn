@@ -44,6 +44,34 @@ layout_mode = 2
 min_value = -30.0
 max_value = 0.0
 
+[node name="ShakeCheck" type="CheckBox" parent="Center/VBox" unique_id=1777844311]
+layout_mode = 2
+button_pressed = true
+text = "Screen Shake"
+
+[node name="NoFlashCheck" type="CheckBox" parent="Center/VBox" unique_id=1987717349]
+layout_mode = 2
+text = "No-Flash Mode"
+
+[node name="CutCounterCheck" type="CheckBox" parent="Center/VBox" unique_id=647451095]
+layout_mode = 2
+text = "Always Show Cut Counter"
+
+[node name="DarknessLabel" type="Label" parent="Center/VBox" unique_id=1851503043]
+layout_mode = 2
+text = "Darkness Floor"
+
+[node name="DarknessSlider" type="HSlider" parent="Center/VBox" unique_id=753384522]
+layout_mode = 2
+min_value = 0.05
+max_value = 0.35
+step = 0.05
+value = 0.1
+
+[node name="CRTCheck" type="CheckBox" parent="Center/VBox" unique_id=484023036]
+layout_mode = 2
+text = "CRT Filter"
+
 [node name="SaveBtn" type="Button" parent="Center/VBox" unique_id=1159111060]
 layout_mode = 2
 text = "Save"

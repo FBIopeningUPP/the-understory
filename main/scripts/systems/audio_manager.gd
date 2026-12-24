@@ -1,5 +1,19 @@
 extends Node
 
+const ACT_MUSIC := {
+	1: "res://assets/audio/music/Ironchest_dungeon001.ogg",
+	2: "res://assets/audio/music/Ironchest_dungeon002.ogg",
+	3: "res://assets/audio/music/Ironchest_dungeon003.ogg",
+}
+const BOSS_MUSIC := "res://assets/audio/music/Ironchest_dungeon004.ogg"
+const SFX := {
+	"swing": "res://assets/audio/sfx/rpg/knifeSlice.ogg",
+	"roll": "res://assets/audio/sfx/rpg/cloth1.ogg",
+	"block": "res://assets/audio/sfx/rpg/metalPot1.ogg",
+	"moss_cut": "res://assets/audio/sfx/impact/impactGenric_light_000.ogg",
+	"step": "res://assets/audio/sfx/impact/footstep_concrete_000.ogg",
+}
+
 @onready var ambience_player := AudioStreamPlayer.new()
 @onready var music_player := AudioStreamPlayer.new()
 
@@ -39,6 +53,10 @@ func set_act_audio(act: int) -> void:
 			reverb_effect.room_size = 0.4
 			reverb_effect.wet = 0.2
 			music_player.stop()
+	if ACT_MUSIC.has(act):
+		var track := load(ACT_MUSIC[act]) as AudioStream
+		if track:
+			play_music(track, -10)
 
 func play_music(stream: AudioStream, volume_db: float = -8) -> void:
 	if music_player.stream == stream and music_player.playing:
@@ -49,3 +67,21 @@ func play_music(stream: AudioStream, volume_db: float = -8) -> void:
 
 func stop_music() -> void:
 	music_player.stop()
+
+func play_sfx(key_or_path: String, pitch_jitter: float = 0.08, volume_db: float = -4) -> void:
+	var path: String = SFX.get(key_or_path, key_or_path)
+	var stream := load(path) as AudioStream
+	if not stream:
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = volume_db
+	p.pitch_scale = randf_range(1 - pitch_jitter, 1 + pitch_jitter)
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+func play_boss_music() -> void:
+	var stream := load(BOSS_MUSIC) as AudioStream
+	if stream:
+		play_music(stream, -6)

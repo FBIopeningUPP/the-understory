@@ -268,11 +268,13 @@ func _start_roll() -> void:
 	invulnerable = true
 	velocity.x = facing * ROLL_SPEED
 	_set_state(State.ROLL)
+	AudioManager.play_sfx("roll")
 
 func _start_attack(step: int = 0) -> void:
 	_combo_step = step
 	_attack_timer = ATTACK_TIME
 	_set_state(State.ATTACK)
+	AudioManager.play_sfx("swing")
 	var box: Hitbox = $AttackHitbox
 	box.position = Vector2(facing * 70, 0)
 	box.active = true
@@ -289,6 +291,7 @@ func take_damage(amount: int, from_dir: float) -> void:
 	if invulnerable or state == State.DEATH:
 		return
 	if is_blocking and sign(from_dir) == facing:
+		AudioManager.play_sfx("block")
 		return
 	Game.damage(amount)
 	velocity = Vector2(sign(from_dir) * 400, -300)

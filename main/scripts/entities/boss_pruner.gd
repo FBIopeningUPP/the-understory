@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	var dir := signf(player.global_position.x - global_position.x)
 	if dir != 0:
 		sprite.flip_h = dir < 0
-		$Hitbox.scale.h = dir
+		$Hitbox.scale.x = dir
 	
 	state_timer -= delta
 	

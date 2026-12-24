@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://caveparallax1"]
+
+[ext_resource type="Script" uid="uid://bxdvmx0lsgpte" path="res://scripts/world/cave_parallax.gd" id="1_parallax"]
+
+[node name="CaveParallax" type="ParallaxBackground"]
+script = ExtResource("1_parallax")
+layer = -10

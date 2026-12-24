@@ -36,5 +36,5 @@ func _play_forgotten_ending() -> void:
 	tween.tween_interval(4)
 	tween.tween_property(sub_label, "modulate:a", 1, 3)
 	tween.tween_interval(6)
-	tween.tween_property(moss_overlay, "modualte:a", 0.85, 16)
+	tween.tween_property(moss_overlay, "modulate:a", 0.85, 16)
 	tween.tween_interval(5)

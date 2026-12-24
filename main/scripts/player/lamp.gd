@@ -19,13 +19,17 @@ func _ready() -> void:
 
 func drain(delta: float) -> void:
 	if Game.fuel > 0:
-		Game.change_fuel(-DRAIN_RATE * delta)
+		var rate: float = DRAIN_RATE * (0.4 if Input.is_action_pressed("dim_lamp") else 1)
+		Game.change_fuel(-rate * delta)
 	_update_light()
 		
 func _update_light() -> void:
-	var fuel_ratio = Game.fuel / 100
-	radius = lerpf(MIN_RADIUS, MAX_RADIUS, fuel_ratio)
+	var fuel_ratio: float = clampf(Game.fuel / 100, 0, 1)
+	var dim_mult: float = 0.45 if Input.is_action_pressed("dim_lamp") else 1
+	radius = lerpf(MIN_RADIUS, MAX_RADIUS, fuel_ratio) * dim_mult
 	point_light.texture_scale = radius / 256
+	point_light.energy = lerpf(0.45, 1.35, fuel_ratio) * dim_mult
+	point_light.color = Color(0.85, 0.45, 0.25).lerp(Color(1, 0.85, 0.6), fuel_ratio)
 
 func _create_light_texture() -> Texture2D:
 	var gradient := Gradient.new()

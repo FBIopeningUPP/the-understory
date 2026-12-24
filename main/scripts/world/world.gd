@@ -10,7 +10,9 @@ const ACT_PALETTES := {
 func set_act_palette(act: int) -> void:
 	var rect := $PaletteLayer/PaletteRect as ColorRect
 	var mat := rect.material as ShaderMaterial
-	mat.set_shader_parameter("act_int", ACT_PALETTES.get(act, ACT_PALETTES[1]))
+	mat.set_shader_parameter("act_tint", ACT_PALETTES.get(act, ACT_PALETTES[1]))
+	if has_node("CaveParallax"):
+		$CaveParallax.set_act(act)
 
 func _ready() -> void:
 	Rooms.set_holder($RoomHolder)

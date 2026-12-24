@@ -71,20 +71,10 @@ func _on_generate_pressed() -> void:
 	generate_from_seed(seed_text)
 
 func generate_from_seed(seed_text: String) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(seed_text)
-	
-	var moss_grid := get_tree().get_first_node_in_group("moss_grid")
-	if moss_grid:
-		for i in 12:
-			var cell := Vector2i(rng.randi_range(1, 13), rng.randi_range(1, 7))
-			moss_grid.set_stage(cell, rng.randi_range(1, 3))
-	if wall_lamp_scene:
-		var lamp := wall_lamp_scene.instantiate()
-		lamp.global_position = Vector2(rng.randi_range(2, 12) * 128, rng.randi_range(2, 6) * 128)
-		get_tree().current_scene.add_child(lamp)
-	if slime_scene:
-		for i in rng.randi_range(1, 3):
-			var slime := slime_scene.instantiate()
-			slime.global_position = Vector2(rng.randi_range(2, 12) * 128, rng.randi_range(2, 6) * 128)
-			get_tree().current_scene.add_child(slime)
+	var room := get_tree().current_scene
+	var gen_layer := room.get_node_or_null("GeneratedGeometry") as Node2D
+	if not gen_layer: 
+		gen_layer = Node2D.new()
+		gen_layer.name = "GeneratedGemoetry"
+		room.add_child(gen_layer)
+	LevelGenerator.generate_room(gen_layer, seed_text, 1, wall_lamp_scene, slime_scene)

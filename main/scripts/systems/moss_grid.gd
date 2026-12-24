@@ -5,7 +5,10 @@ signal state_changed(cell: Vector2i, stage: int)
 
 const MAX_STAGE: int = 5
 const GROWTH_THRESHOLD: float = .35
-
+const NAMES := [
+	"oskar", "maren", "halvor", "sunniva", "tore", "ingrid", "bram", "kari",
+	"leif", "astrid", "nils", "signe", "rolf", "freja", "gunnar", "ylva",
+]
 @export var starting_cells: Array[Vector2i] = [
 	Vector2i(2, 2)
 ]
@@ -60,7 +63,9 @@ func cut(cell: Vector2i, by_enemy: bool = false) -> bool:
 	cut_cells[cell] = true
 	state_changed.emit(cell, 0)
 	Game.update_grown_count(moss.size())
+	AudioManager.play_sfx("moss_cut")
 	if not by_enemy:
+		_spawn_floating_name(cell)
 		Game.update_cut_count()
 		Game.change_fuel(stage * 3)
 	_add_neighbours(cell)
@@ -178,3 +183,15 @@ func load_room(data: RoomData) -> void:
 	for cell in moss.keys().duplicate():
 		_add_neighbours(cell)
 	get_node("MossRenderer").queue_redraw()
+
+func _spawn_floating_name(cell: Vector2i) -> void:
+	var lbl := Label.new()
+	var idx := absi(hash(cell)) % NAMES.size()
+	lbl.text = NAMES[idx]
+	lbl.global_position = cell_to_world(cell) + Vector2(-24, -32)
+	lbl.modulate = Color(0.95, 0.9, 0.8, 1)
+	get_tree().current_scene.add_child(lbl)
+	var tween := lbl.create_tween()
+	tween.tween_property(lbl, "position:y", lbl.position.y - 48, 1.4)
+	tween.parallel().tween_property(lbl, "modulate:a", 0, 1.4)
+	tween.tween_callback(lbl.queue_free)
