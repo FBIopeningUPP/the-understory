@@ -73,14 +73,10 @@ script = ExtResource("1_ok0sn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1029053659]
 shape = SubResource("RectangleShape2D_ok0sn")
 
-[node name="ColorRect" type="ColorRect" parent="Player" unique_id=347858947]
-offset_left = -30.0
-offset_top = -60.0
-offset_right = 30.0
-offset_bottom = 60.0
-mouse_filter = 2
-color = Color(0.81, 0.81, 0.81, 1)
-
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Player" unique_id=347858947]
+position = Vector2(0, 12)
+scale = Vector2(2, 2)
+texture_filter = 1
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=913802219]
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true

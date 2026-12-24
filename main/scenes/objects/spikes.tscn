@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://d17wdsq4up5nr"]
 
 [ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="1_spikes"]
+[ext_resource type="Texture2D" uid="uid://bwscpolgy71w7" path="res://assets/art/mossy_cavern/tiles/Mossy Tileset/Mossy - Decorations&Hazards.png" id="2_haz"]
 
 [sub_resource type="RectangleShape2D" id="spike_shape"]
-size = Vector2(128, 24)
+size = Vector2(132, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thorns"]
+atlas = ExtResource("2_haz")
+region = Rect2(3164, 1939, 741, 316)
 
 [node name="Spikes" type="Area2D" unique_id=1700410243]
 collision_layer = 32
@@ -12,12 +17,11 @@ script = ExtResource("1_spikes")
 damage = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408098157]
+position = Vector2(0, 2)
 shape = SubResource("spike_shape")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=669907015]
-offset_left = -64.0
-offset_top = -12.0
-offset_right = 64.0
-offset_bottom = 12.0
-mouse_filter = 2
-color = Color(0.42, 0.42, 0.42, 1)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.95, 1.05, 0.85, 1)
+position = Vector2(0, -6)
+scale = Vector2(0.22, 0.22)
+texture = SubResource("AtlasTexture_thorns")

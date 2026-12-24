@@ -13,7 +13,7 @@
 [ext_resource type="Shader" uid="uid://c8jy7s4trgy4x" path="res://shaders/crt.gdshader" id="11_crt"]
 
 [sub_resource type="RectangleShape2D" id="player_shape"]
-size = Vector2(60, 120)
+size = Vector2(52, 108)
 
 [sub_resource type="RectangleShape2D" id="attack_shape"]
 size = Vector2(120, 90)
@@ -38,14 +38,10 @@ script = ExtResource("2_player")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=382151075]
 shape = SubResource("player_shape")
 
-[node name="ColorRect" type="ColorRect" parent="Player" unique_id=563615108]
-offset_left = -30.0
-offset_top = -60.0
-offset_right = 30.0
-offset_bottom = 60.0
-mouse_filter = 2
-color = Color(0.81, 0.81, 0.81, 1)
-
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Player" unique_id=563615108]
+position = Vector2(0, -7)
+scale = Vector2(2.4, 2.4)
+texture_filter = 1
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1848296688]
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true

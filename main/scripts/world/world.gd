@@ -7,14 +7,26 @@ const ACT_PALETTES := {
 	4: Color("#2b1416"),
 }
 
+var _current_act: int = -1
+
 func set_act_palette(act: int) -> void:
 	var rect := $PaletteLayer/PaletteRect as ColorRect
 	var mat := rect.material as ShaderMaterial
 	mat.set_shader_parameter("act_tint", ACT_PALETTES.get(act, ACT_PALETTES[1]))
+	var style := CavernArt.get_act_style(act)
+	$CanvasModulate.color = style.ambient
 	if has_node("CaveParallax"):
 		$CaveParallax.set_act(act)
+	if _current_act != act:
+		_current_act = act
+		AudioManager.set_act_audio(act)
+
+func _on_room_changed(room_id: String, _epitaph: String) -> void:
+	var meta: Dictionary = Rooms.ROOM_META.get(room_id, { "act": 1 })
+	set_act_palette(int(meta.get("act", 1)))
 
 func _ready() -> void:
+	Rooms.room_changed.connect(_on_room_changed)
 	Rooms.set_holder($RoomHolder)
 	Save.load_game()
 	Rooms.goto_room(Rooms.current_id if Rooms.current_id != "" else "act1_r01", Rooms.spawn_name)

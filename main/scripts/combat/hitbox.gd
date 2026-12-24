@@ -1,6 +1,8 @@
 class_name Hitbox
 extends Area2D
 
+signal hit_landed(hurtbox: Hurtbox, hit_pos: Vector2)
+
 const REPEAT_MS := 400
 
 @export var damage: int = 1
@@ -8,6 +10,8 @@ const REPEAT_MS := 400
 
 var _last_hit: Dictionary = {}
 
+func reset_hits() -> void:
+	_last_hit.clear()
 
 func _physics_process(_delta: float) -> void:
 	if not active:
@@ -22,3 +26,4 @@ func _physics_process(_delta: float) -> void:
 			continue
 		_last_hit[id] = now
 		area.hit(damage, global_position)
+		hit_landed.emit(area, area.global_position)

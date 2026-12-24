@@ -8,9 +8,16 @@ const ACT_MUSIC := {
 const BOSS_MUSIC := "res://assets/audio/music/Ironchest_dungeon004.ogg"
 const SFX := {
 	"swing": "res://assets/audio/sfx/rpg/knifeSlice.ogg",
+	"swing_heavy": "res://assets/audio/sfx/rpg/knifeSlice2.ogg",
+	"hit": "res://assets/audio/sfx/impact/impactPunch_medium_000.ogg",
+	"hit_heavy": "res://assets/audio/sfx/impact/impactPunch_heavy_001.ogg",
+	"hurt": "res://assets/audio/sfx/impact/impactSoft_heavy_000.ogg",
+	"enemy_die": "res://assets/audio/sfx/impact/impactSoft_medium_002.ogg",
+	"jump": "res://assets/audio/sfx/rpg/cloth2.ogg",
+	"land": "res://assets/audio/sfx/impact/footstep_grass_001.ogg",
 	"roll": "res://assets/audio/sfx/rpg/cloth1.ogg",
 	"block": "res://assets/audio/sfx/rpg/metalPot1.ogg",
-	"moss_cut": "res://assets/audio/sfx/impact/impactGenric_light_000.ogg",
+	"moss_cut": "res://assets/audio/sfx/impact/impactGeneric_light_000.ogg",
 	"step": "res://assets/audio/sfx/impact/footstep_concrete_000.ogg",
 }
 

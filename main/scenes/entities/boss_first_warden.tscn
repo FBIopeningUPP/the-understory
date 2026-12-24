@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7y2e12jcrv4p" path="res://scripts/entities/boss_first_warden.gd" id="1_warden"]
 [ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="2_hurt"]
-[ext_resource type="Texture2D" uid="uid://6ebwl6rur214" path="res://icon.svg" id="3_heart"]
+[ext_resource type="Texture2D" uid="uid://di8d4muy1wp5h" path="res://assets/art/mossy_cavern/plants/Plant Animations/BlueFlower1/BlueFlower_00000.png" id="3_heart"]
 
 [sub_resource type="CircleShape2D" id="heart_shape"]
 radius = 64.0
@@ -21,8 +21,8 @@ monitoring = false
 script = ExtResource("2_hurt")
 
 [node name="Sprite2D" type="Sprite2D" parent="Heart"]
-modulate = Color(0.9, 0.45, 0.45, 1)
-scale = Vector2(0.5, 0.5)
+modulate = Color(0.9, 0.2, 0.2, 1)
+scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_heart")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Heart"]

@@ -17,7 +17,11 @@ var eat_line_y: float = 0
 func _ready() -> void:
 	hp = max_hp
 	reclaim_timer.timeout.connect(_on_reclaim_tick)
+	heart.hurt.connect(_on_hurt)
 	_start_phase(1)
+
+func _on_hurt(amount: int, _from: Vector2) -> void:
+	take_damage(amount)
 
 func _process(delta: float) -> void:
 	if phase == 3:

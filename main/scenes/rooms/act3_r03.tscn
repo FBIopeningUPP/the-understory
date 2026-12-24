@@ -5,7 +5,16 @@
 [ext_resource type="Script" uid="uid://bney2lv7arujr" path="res://scripts/systems/moss_renderer.gd" id="3_render"]
 [ext_resource type="Script" uid="uid://d2mrvfdevojqg" path="res://scripts/systems/light_field.gd" id="4_light"]
 [ext_resource type="PackedScene" uid="uid://boyugvy1c3u2" path="res://scenes/objects/door.tscn" id="5_door"]
+[ext_resource type="Texture2D" uid="uid://h1nx1s2ybqk1" path="res://assets/art/mossy_cavern/tiles/Mossy Tileset/Mossy - TileSet.png" id="12_tiles"]
 [ext_resource type="PackedScene" uid="uid://livkhmilcu7r" path="res://scenes/entities/slime.tscn" id="6_slime"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ground"]
+atlas = ExtResource("12_tiles")
+region = Rect2(0, 0, 1200, 1200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wall"]
+atlas = ExtResource("12_tiles")
+region = Rect2(0, 0, 768, 1024)
 
 [sub_resource type="RectangleShape2D" id="ground_shape"]
 size = Vector2(1280, 128)
@@ -32,14 +41,15 @@ shape = SubResource("ground_shape")
 [node name="LightOccluder2D" type="LightOccluder2D" parent="Ground" unique_id=1096056618]
 occluder = SubResource("ground_occ")
 
-[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1321631157]
+[node name="GroundTex" type="TextureRect" parent="Ground" unique_id=1321631157]
 offset_left = -640.0
 offset_top = -64.0
 offset_right = 640.0
 offset_bottom = 64.0
 mouse_filter = 2
-color = Color(0.16, 0.18, 0.17, 1)
 
+stretch_mode = 1
+texture = SubResource("AtlasTexture_ground")
 [node name="Wall" type="StaticBody2D" parent="." unique_id=1088629723]
 position = Vector2(-320, 128)
 collision_mask = 0
@@ -50,14 +60,15 @@ shape = SubResource("wall_shape")
 [node name="LightOccluder2D" type="LightOccluder2D" parent="Wall" unique_id=1117945609]
 occluder = SubResource("wall_occ")
 
-[node name="ColorRect" type="ColorRect" parent="Wall" unique_id=1709196936]
+[node name="WallTex" type="TextureRect" parent="Wall" unique_id=1709196936]
 offset_left = -64.0
 offset_top = -256.0
 offset_right = 64.0
 offset_bottom = 256.0
 mouse_filter = 2
-color = Color(0.5, 0.5, 0.5, 1)
 
+stretch_mode = 1
+texture = SubResource("AtlasTexture_wall")
 [node name="Moss" type="Node2D" parent="." unique_id=591696669]
 script = ExtResource("2_moss")
 starting_cells = Array[Vector2i]([Vector2i(-4, 2)])

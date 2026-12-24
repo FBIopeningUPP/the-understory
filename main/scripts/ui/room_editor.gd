@@ -2,8 +2,8 @@ extends CanvasLayer
 
 enum Brush {MOSS, LAMP, SLIME, ERASE}
 
-@export var wall_lamp_scene: PackedScene
-@export var slime_scene: PackedScene
+@export var wall_lamp_scene: PackedScene = preload("res://scenes/objects/wall_lamp.tscn")
+@export var slime_scene: PackedScene = preload("res://scenes/entities/slime.tscn")
 
 var active: bool = false
 var brush: Brush = Brush.MOSS
@@ -75,6 +75,6 @@ func generate_from_seed(seed_text: String) -> void:
 	var gen_layer := room.get_node_or_null("GeneratedGeometry") as Node2D
 	if not gen_layer: 
 		gen_layer = Node2D.new()
-		gen_layer.name = "GeneratedGemoetry"
+		gen_layer.name = "GeneratedGeometry"
 		room.add_child(gen_layer)
 	LevelGenerator.generate_room(gen_layer, seed_text, 1, wall_lamp_scene, slime_scene)
