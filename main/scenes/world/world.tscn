@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cgappgp7d0l3x" path="res://scenes/ui/room_card.tscn" id="5_card"]
 [ext_resource type="Shader" uid="uid://dvyhxo5pq45ns" path="res://shaders/act_palette.gdshader" id="8_palette"]
 [ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="7_bq33v"]
+[ext_resource type="Script" uid="uid://dyqcjqe6ytufy" path="res://scripts/systems/photo_mode.gd" id="9_photo"]
 
 [sub_resource type="RectangleShape2D" id="player_shape"]
 size = Vector2(60, 120)
@@ -91,3 +92,7 @@ layer = 10
 
 [node name="RoomCard" parent="." unique_id=990592992 instance=ExtResource("5_card")]
 layer = 12
+
+[node name="PhotoCamera" type="Camera2D" parent="."]
+script = ExtResource("9_photo")
+hud_path = NodePath("../HUD")

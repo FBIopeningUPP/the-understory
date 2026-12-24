@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://mainmenu5sa"]
+
+[ext_resource type="Script" uid="uid://fvhb1q46ys5u" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="FontFile" uid="uid://8dkh4yf4vj8l" path="res://assets/fonts/EB_Garamond/static/EBGaramond-Regular.ttf" id="2_font"]
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.031, 0.039, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 56
+text = "THE UNDERSTORY"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "The ninth warden."
+horizontal_alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="Center/VBox"]
+layout_mode = 2
+text = "Continue"
+
+[node name="NewGameBtn" type="Button" parent="Center/VBox"]
+layout_mode = 2
+text = "New Descent"
+
+[node name="QuitBtn" type="Button" parent="Center/VBox"]
+layout_mode = 2
+text = "Quit"
