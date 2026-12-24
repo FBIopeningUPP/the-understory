@@ -28,7 +28,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _light_lamp() -> void:
 	is_lit = true
 	Game.light_lamp(lamp_id)
-	SaveManager.save_game()
+	Save.save_game()
 	_update_visuals()
 	_read_inscription()
 

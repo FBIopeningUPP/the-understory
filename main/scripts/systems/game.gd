@@ -42,7 +42,7 @@ func update_cut_count() -> void:
 	stats_changed.emit()
 
 func is_lamp_lit(lamp_id: String) -> bool:
-	return lamp_id and lit_lamps
+	return lamp_id in lit_lamps
 
 func light_lamp(lamp_id: String) -> void:
 	if not lamp_id in lit_lamps:

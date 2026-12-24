@@ -42,11 +42,11 @@ func _apply_brush_at(screen_pos: Vector2) -> void:
 	match brush:
 		Brush.MOSS:
 			if moss_grid:
-				var cell := moss_grid
+				var cell: Vector2i = moss_grid.world_to_cell(world_pos)
 				moss_grid.set_stage(cell, 2)
 		Brush.ERASE:
 			if moss_grid:
-				var cell := moss_grid.world_to_cell(world_pos)
+				var cell: Vector2i = moss_grid.world_to_cell(world_pos)
 				moss_grid.cut(cell, true)
 		Brush.LAMP:
 			if wall_lamp_scene:
@@ -60,7 +60,7 @@ func _apply_brush_at(screen_pos: Vector2) -> void:
 				get_tree().current_scene.add_child(slime)
 
 func _on_save_pressed() -> void:
-	SaveManager.save_game()
+	Save.save_game()
 	print("room state saved form editor")
 
 func _on_generate_pressed() -> void:
@@ -70,9 +70,9 @@ func _on_generate_pressed() -> void:
 		($Panel/HBox/SeedInput as LineEdit).text = seed_text
 	generate_from_seed(seed_text)
 
-func generate_from_seed(seed_test: String) -> void:
+func generate_from_seed(seed_text: String) -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_text.has()
+	rng.seed = hash(seed_text)
 	
 	var moss_grid := get_tree().get_first_node_in_group("moss_grid")
 	if moss_grid:

@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://bney2lv7arujr" path="res://scripts/systems/moss_renderer.gd" id="4_render"]
 [ext_resource type="Script" uid="uid://d2mrvfdevojqg" path="res://scripts/systems/light_field.gd" id="5_light"]
 [ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="7_hurt"]
+[ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="8_hit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0d5yn"]
 size = Vector2(973, 128)
@@ -21,6 +23,9 @@ polygon = PackedVector2Array(-64, -384, 64, -384, 64, 384, -64, 384)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ok0sn"]
 size = Vector2(60, 120)
+
+[sub_resource type="RectangleShape2D" id="attack_shape"]
+size = Vector2(120, 90)
 
 [node name="DevRoom" type="Node2D" unique_id=1589338726]
 
@@ -87,6 +92,25 @@ script = ExtResource("2_lamp")
 color = Color(1, 0.92, 0.78, 1)
 energy = 1.2
 shadow_enabled = true
+
+[node name="Hurtbox" type="Area2D" parent="Player"]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox"]
+shape = SubResource("RectangleShape2D_ok0sn")
+
+[node name="AttackHitbox" type="Area2D" parent="Player"]
+position = Vector2(70, 0)
+collision_layer = 16
+collision_mask = 128
+script = ExtResource("8_hit")
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackHitbox"]
+shape = SubResource("attack_shape")
 
 [node name="Moss" type="Node2D" parent="." unique_id=980898712]
 script = ExtResource("3_moss")

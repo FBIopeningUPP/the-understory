@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="The Understory"
+run/main_scene="uid://cqah3gq6vakxy"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,6 +20,7 @@ config/icon="res://icon.svg"
 Game="*res://scripts/systems/game.gd"
 Save="*res://scripts/systems/save_manager.gd"
 Rooms="*res://scripts/systems/rooms.gd"
+AudioManager="*res://scripts/systems/audio_manager.gd"
 
 [display]
 
