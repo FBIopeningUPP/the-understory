@@ -102,6 +102,11 @@ func reset_hp() -> void:
 	hp = max_hp
 	stats_changed.emit()
 
+func increase_max_hp(amount: int = 1) -> void:
+	max_hp += amount
+	hp = max_hp
+	stats_changed.emit()
+
 func change_fuel(amount: float) -> void:
 	var new_fuel = clampf(fuel + amount, 0, 100)
 	if is_equal_approx(new_fuel, fuel):
@@ -143,3 +148,48 @@ func format_time(t: float) -> String:
 	var secs := int(t) % 60
 	var ms := int(fmod(t, 1) * 100)
 	return "%02d:%02d.%02d" % [mins, secs,ms]
+
+var _hitstop_active: bool = false
+
+func hitstop(duration: float = 0.045, time_scale: float = 0.08) -> void:
+	if _hitstop_active:
+		return
+	_hitstop_active = true
+	Engine.time_scale = time_scale
+	await get_tree().create_timer(duration, true, false, true).timeout
+	Engine.time_scale = 1
+	_hitstop_active = false
+
+func shake(strength: float = 8, duration: float = 0.14) -> void:
+	if not screen_shake:
+		return
+	var cam := get_viewport().get_camera_2d()
+	if not cam:
+		return
+	var tw := create_tween()
+	var steps := 5
+	for i in steps:
+		var fade := 1 - float(i) / float(steps)
+		var offset := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength * fade
+		tw.tween_property(cam , "offset", offset, duration / float(steps))
+	tw.tween_property(cam, "offset", Vector2.ZERO, 0.04)
+
+func spawn_fx(effect_name: String, world_pos: Vector2, flip_x: bool = false) -> void:
+	if effect_name == "BlockFlash" and no_flash:
+		return
+	var sf := SpriteFrames.new()
+	sf.set_animation_speed("default", 144)
+	sf.set_animation_loop("default", false)
+	for i in 5:
+		var path := "res://assets/art/hero_knight/Sprites/Effects/%s/%s_%d.png" % [effect_name, effect_name, i]
+		var tex := load(path) as Texture2D
+		if tex:
+			sf.add_frame("default", tex)
+	var anim := AnimatedSprite2D.new()
+	anim.sprite_frames = sf
+	anim.scale = Vector2(2, 2)
+	anim.flip_h = flip_x
+	anim.global_position = world_pos
+	anim.animation_finished.connect(anim.queue_free)
+	get_tree().current_scene.add_child(anim)
+	anim.play("default")

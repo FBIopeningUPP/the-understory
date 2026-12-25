@@ -42,6 +42,7 @@ var state: State = State.IDLE
 var facing := 1
 var invulnerable := false
 var is_blocking := false
+var _slide_dust_cd := 0.0
 var spawn_position: Vector2
 
 var _coyote := 0.0
@@ -335,6 +336,10 @@ func _state_wall_slide(delta: float) -> void:
 	var dir := Input.get_axis("move_left", "move_right")
 	velocity.x = move_toward(velocity.x, dir * RUN_SPEED * .5, ACCEL * .5 * delta)
 	velocity.y = minf(velocity.y + GRAVITY * delta, WALL_SLIDE_SPEED)
+	_slide_dust_cd -= delta
+	if _slide_dust_cd <= 0.0:
+		Game.spawn_fx("SlideDust", global_position + Vector2(facing * 20.0, 20.0), facing < 0)
+		_slide_dust_cd = 0.18
 
 	if Input.is_action_just_pressed("jump") and _wall_dir() != 0:
 		facing = -_wall_dir()
@@ -458,6 +463,7 @@ func take_damage(amount: int, from_dir: float) -> void:
 	var incoming_sign := float(sign(from_dir))
 	if is_blocking and (incoming_sign == 0.0 or incoming_sign == float(facing)):
 		AudioManager.play_sfx("block", 0.06, -2)
+		Game.spawn_fx("BlockFlash", global_position + Vector2(facing * 28.0, -24.0), facing < 0)
 		add_shake(5.0)
 		velocity.x = -facing * 240.0
 		_spawn_hit_sparks(global_position + Vector2(facing * 36, -8), false, Color(1.0, 0.9, 0.55))

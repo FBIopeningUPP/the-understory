@@ -104,6 +104,7 @@ func _do_swing_pulse() -> void:
 	sprite.modulate = _base_tint
 	AudioManager.play_sfx("swing_heavy", 0.1, -2)
 	_cut_moss_under_swing()
+	Game.shake(9, 0.16)
 
 func _cut_moss_under_swing() -> void:
 	var moss_grid := get_tree().get_first_node_in_group("moss_grid")

@@ -68,6 +68,7 @@ func cut(cell: Vector2i, by_enemy: bool = false) -> bool:
 		_spawn_floating_name(cell)
 		Game.update_cut_count()
 		Game.change_fuel(stage * 3)
+		Game.shake(4, 0.1)
 	_add_neighbours(cell)
 	return true
 
@@ -121,6 +122,18 @@ func is_mossable(cell: Vector2i) -> bool:
 			return true
 	return false
 
+func _has_light_or_bounce(cell: Vector2i) -> bool:
+	if light_field.sample(cell) >= GROWTH_THRESHOLD:
+		return true
+	for dx in [-1, 0, 1]:
+		for dy in [-1, 0, 1]:
+			if dx == 0 and dy == 0:
+				continue
+			var n := cell + Vector2i(dx, dy)
+			if get_stage(n) >= 2 and light_field.sample(n) >= GROWTH_THRESHOLD:
+				return true
+	return false
+
 func _on_growth_tick() -> void:
 	if light_field == null or not is_instance_valid(light_field):
 		light_field = get_tree().get_first_node_in_group("light_field")
@@ -132,7 +145,7 @@ func _on_growth_tick() -> void:
 			continue
 		if not is_mossable(cell):
 			continue
-		if light_field.sample(cell) >= GROWTH_THRESHOLD:
+		if _has_light_or_bounce(cell):
 			set_stage(cell, stage + 1)
 	for cell in frontier.keys().duplicate():
 		if not is_mossable(cell):
