@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://pausemenu7k3"]
 
 [ext_resource type="Script" uid="uid://cehomdwdwapus" path="res://scripts/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="PackedScene" uid="uid://controlsmenu1" path="res://scenes/ui/controls_menu.tscn" id="2_controls"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1585890601]
 process_mode = 3
@@ -72,6 +73,10 @@ value = 0.1
 layout_mode = 2
 text = "CRT Filter"
 
+[node name="ControlsBtn" type="Button" parent="Center/VBox"]
+layout_mode = 2
+text = "Controls"
+
 [node name="SaveBtn" type="Button" parent="Center/VBox" unique_id=1159111060]
 layout_mode = 2
 text = "Save"
@@ -79,3 +84,5 @@ text = "Save"
 [node name="QuitBtn" type="Button" parent="Center/VBox" unique_id=2126980472]
 layout_mode = 2
 text = "Quit"
+
+[node name="ControlsMenu" parent="." instance=ExtResource("2_controls")]

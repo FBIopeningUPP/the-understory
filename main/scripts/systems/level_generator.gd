@@ -8,6 +8,10 @@ const HALF_H := 540.0
 const WALL_T := 96.0
 const FLOOR_Y := 448.0
 const CEIL_Y := -540.0
+const SAFE_SPAWN_X := 550
+
+static func _is_safe_for_hazard(x: float) -> bool:
+	return absf(x) < SAFE_SPAWN_X
 
 const DOOR_SCENE := preload("res://scenes/objects/door.tscn")
 const SPIKES_SCENE := preload("res://scenes/objects/spikes.tscn")
@@ -75,7 +79,6 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 	var is_boss := BOSS_ROOMS.has(room_id)
 	var is_sanctuary := room_id in ["act1_r01", "act1_r06", "act1_r11", "act2_r05", "act3_r09", "act3_r12"]
 
-	# Clear placeholder geometry/enemies/doors while keeping Moss, LightField, Spawns
 	for child in room.get_children():
 		if child.name in ["Moss", "LightField", "Spawns"]:
 			continue
@@ -87,8 +90,10 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 	room.move_child(geo, 0)
 
 	_build_cavern_interior(geo, room_id, act, rng, is_boss, LAMP_SCENE, SLIME_SCENE, not is_sanctuary and not is_boss)
+	
+	if is_boss:
+		_build_boss_arena(geo, BOSS_ROOMS[room_id], act, rng)
 
-	# Ensure spawn markers match left/right doors
 	var spawns := room.get_node_or_null("Spawns") as Node2D
 	if not spawns:
 		spawns = Node2D.new()
@@ -102,7 +107,6 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 	_add_marker(spawns, "from_r01", Vector2(-690, 320))
 	_add_marker(spawns, "from_r02", Vector2(690, 320))
 
-	# Wire sequential doors
 	var prev_id := ""
 	var next_id := ""
 	if room_id in ROOM_ORDER:
@@ -127,7 +131,6 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 		var sinfo: Dictionary = SECRET_ENTRANCES[room_id]
 		_add_door(room, Vector2(0, 320), str(sinfo.target), "from_prev", 4, int(sinfo.act))
 
-	# Story wall lamps
 	if LAMP_ROOMS.has(room_id):
 		var linfo: Dictionary = LAMP_ROOMS[room_id]
 		var lamp := LAMP_SCENE.instantiate()
@@ -136,7 +139,6 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 		lamp.inscription = str(linfo.text)
 		room.add_child(lamp)
 
-	# Boss encounters
 	if is_boss:
 		var boss_type: String = str(BOSS_ROOMS[room_id])
 		match boss_type:
@@ -164,7 +166,6 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 				b.position = Vector2(0, 380)
 				room.add_child(b)
 
-	# Set nice initial moss clusters along floor & ledges so rooms feel alive immediately
 	var moss := room.get_node_or_null("Moss")
 	if moss:
 		var cells: Array[Vector2i] = []
@@ -200,7 +201,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 	var style := CavernArt.get_act_style(act)
 	var arch := _pick_archetype(room_id, act, is_boss, rng)
 
-	# 1. Backdrop tint & atmospheric cavern depth
 	var bg_layer := Node2D.new()
 	bg_layer.name = "Background"
 	bg_layer.z_index = -5
@@ -213,7 +213,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_layer.add_child(backdrop)
 
-	# Distant cavern pillars
 	var pillar_count := rng.randi_range(3, 5)
 	for i in pillar_count:
 		var px := lerpf(-760.0, 760.0, float(i) / maxf(1.0, float(pillar_count - 1))) + rng.randf_range(-90.0, 90.0)
@@ -228,7 +227,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		sp.flip_h = rng.randf() < 0.5
 		bg_layer.add_child(sp)
 
-	# Distant background mounds/rocks
 	for i in rng.randi_range(2, 4):
 		var region: Rect2 = CavernArt.BG_ROCKS[rng.randi_range(0, CavernArt.BG_ROCKS.size() - 1)]
 		var sp := Sprite2D.new()
@@ -240,7 +238,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		sp.flip_h = rng.randf() < 0.5
 		bg_layer.add_child(sp)
 
-	# Midground mossy hills hugging the floor
 	for i in rng.randi_range(2, 4):
 		var region: Rect2 = CavernArt.MOSSY_HILLS[rng.randi_range(0, CavernArt.MOSSY_HILLS.size() - 1)]
 		var sp := Sprite2D.new()
@@ -252,7 +249,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		sp.flip_h = rng.randf() < 0.5
 		bg_layer.add_child(sp)
 
-	# Twisting vine trunks in mid-background for vertical rhythm
 	for i in rng.randi_range(1, 3):
 		var region: Rect2 = CavernArt.VINE_TRUNKS[rng.randi_range(0, CavernArt.VINE_TRUNKS.size() - 1)]
 		var sp := Sprite2D.new()
@@ -264,7 +260,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		sp.flip_h = rng.randf() < 0.5
 		bg_layer.add_child(sp)
 
-	# Subtle cavern shaft glow lights so the room is readable and atmospheric
 	for i in rng.randi_range(2, 3):
 		var lx := lerpf(-560.0, 560.0, float(i) / 2.0) + rng.randf_range(-120.0, 120.0)
 		var shaft := PointLight2D.new()
@@ -276,18 +271,14 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		shaft.shadow_enabled = false
 		container.add_child(shaft)
 
-	# 2. Structural solid floor, ceiling, and side walls (with mossy tile caps!)
 	var floor_body := _add_block(container, Vector2(0, FLOOR_Y), Vector2(ROOM_W + 128, 128), act, true, false)
 	floor_body.name = "Ground"
 	_add_block(container, Vector2(0, CEIL_Y), Vector2(ROOM_W + 128, 128), act, false, true)
-	# Side walls leave doorway clearance at bottom so player walks smoothly into doors
 	_add_block(container, Vector2(-HALF_W - 24, -140), Vector2(WALL_T, 720), act, false, false)
 	_add_block(container, Vector2(HALF_W + 24, -140), Vector2(WALL_T, 720), act, false, false)
-	# Outer end-cap blockers behind doors
 	_add_block(container, Vector2(-HALF_W - 72, 300), Vector2(64, 420), act, false, false)
 	_add_block(container, Vector2(HALF_W + 72, 300), Vector2(64, 420), act, false, false)
 
-	# 3. Archetype-specific floating mossy platforms & pillars
 	var platforms: Array[Dictionary] = []
 	match arch:
 		Archetype.GLADE:
@@ -335,7 +326,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 				{ "pos": Vector2(340, 140), "size": Vector2(300, 62) },
 			]
 
-	# Apply gentle deterministic jitter on non-boss rooms so every single room feels distinct
 	for p in platforms:
 		var pos: Vector2 = p.pos
 		var sz: Vector2 = p.size
@@ -343,11 +333,9 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 			pos += Vector2(rng.randf_range(-42.0, 42.0), rng.randf_range(-28.0, 28.0))
 			sz.x = clampf(sz.x + rng.randf_range(-28.0, 42.0), 210.0, 440.0)
 		_add_floating_platform(container, pos, sz, rng, act)
-		# Animated plants on top of ledges
 		if rng.randf() < 0.85:
 			var px := pos.x + rng.randf_range(-sz.x * 0.3, sz.x * 0.3)
 			container.add_child(CavernArt.make_animated_plant(Vector2(px, pos.y - sz.y * 0.5 + 8.0), rng, act, 0.92))
-		# Occasional hanging vine under ledge
 		if rng.randf() < 0.65:
 			var hx := pos.x + rng.randf_range(-sz.x * 0.32, sz.x * 0.32)
 			var hang := CavernArt.make_hanging_prop(Vector2(hx, pos.y + sz.y * 0.5 - 6.0), rng, act)
@@ -355,7 +343,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 			hang.z_index = -1
 			container.add_child(hang)
 
-	# 4. Hanging ceiling foliage (ferns, moss curtains, vine leaves)
 	var hang_count := rng.randi_range(6, 10)
 	for i in hang_count:
 		var hx := lerpf(-840.0, 840.0, float(i) / maxf(1.0, float(hang_count - 1))) + rng.randf_range(-65.0, 65.0)
@@ -363,7 +350,6 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		hang.z_index = -2
 		container.add_child(hang)
 
-	# 5. Floor boulders, mossy bushes, and animated flora
 	var flora_layer := Node2D.new()
 	flora_layer.name = "Flora"
 	flora_layer.z_index = -1
@@ -397,10 +383,8 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		var ax := rng.randf_range(-680.0, 680.0)
 		flora_layer.add_child(CavernArt.make_animated_plant(Vector2(ax, FLOOR_Y - 54.0), rng, act, rng.randf_range(0.85, 1.15)))
 
-	# 6. Drifting ambient spores / dust motes
 	container.add_child(CavernArt.make_ambient_spores(Rect2(-HALF_W, CEIL_Y + 60, ROOM_W, ROOM_H - 120), act))
 
-	# 7. Hazards (thorny bramble spikes) and enemies on combat rooms
 	if spawn_enemies:
 		var spike_count := 1 if act == 1 else (2 if act >= 2 else 1)
 		if arch == Archetype.CHASM:
@@ -417,16 +401,16 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 				var sl := slime_scene.instantiate()
 				var variant_roll := rng.randf()
 				if act >= 2 and variant_roll < 0.28:
-					sl.variant = 2 # BLOATER
+					sl.variant = 2
 					sl.max_hp = 6
 					sl.move_speed = 55.0
 					sl.hop_force = 0.0
 				elif variant_roll < 0.58:
-					sl.variant = 1 # PRUNER
+					sl.variant = 1
 					sl.max_hp = 4
 					sl.move_speed = 135.0
 				else:
-					sl.variant = 0 # NORMAL
+					sl.variant = 0
 				if i < platforms.size() and rng.randf() < 0.45:
 					var pp: Vector2 = platforms[i].pos
 					sl.position = Vector2(pp.x, pp.y - 78.0)
@@ -434,11 +418,11 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 					sl.position = Vector2(rng.randf_range(-420.0, 520.0), 330.0)
 				container.add_child(sl)
 
-	# Keep editor-invoked random lamps working if called directly
 	if lamp_scene and room_id.is_empty():
 		var lamp := lamp_scene.instantiate()
 		lamp.position = Vector2(0, 304)
 		container.add_child(lamp)
+	
 
 static func _add_block(parent: Node2D, pos: Vector2, size: Vector2, act: int, show_top_moss: bool, is_ceiling: bool) -> StaticBody2D:
 	var body := StaticBody2D.new()
@@ -476,6 +460,8 @@ static func _add_floating_platform(parent: Node2D, pos: Vector2, size: Vector2, 
 	var rect := RectangleShape2D.new()
 	rect.size = size
 	col.shape = rect
+	col.one_way_collision = true
+	col.one_way_collision_margin = 12
 	body.add_child(col)
 
 	var occ := LightOccluder2D.new()
@@ -509,3 +495,20 @@ static func _add_door(parent: Node2D, pos: Vector2, target_room: String, target_
 	if glow:
 		glow.color = style.light
 	parent.add_child(d)
+
+static func _build_boss_arena(container: Node2D, boss_key: String, act: int, rng: RandomNumberGenerator) -> void:
+	match boss_key:
+		"pruner":
+			_add_floating_platform(container, Vector2(-520, 180), Vector2(300, 48), rng, act)
+			_add_floating_platform(container, Vector2(520, 180), Vector2(300, 48), rng, act)
+			_add_floating_platform(container, Vector2(0, 40), Vector2(260, 48), rng, act)
+		"choir":
+			_add_floating_platform(container, Vector2(-480, 190), Vector2(300, 48), rng, act) 
+			_add_floating_platform(container, Vector2(0, -10), Vector2(300, 48), rng, act)
+			_add_floating_platform(container, Vector2(480, 190), Vector2(280, 48), rng, act)
+		"warden":
+			_add_floating_platform(container, Vector2(-360, 260), Vector2(280, 48), rng, act) 
+			_add_floating_platform(container, Vector2(360, 120), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(-320, -40), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(320, -180), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(0, -320), Vector2(320, 48), rng, act)

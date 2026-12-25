@@ -15,6 +15,7 @@ func save_game() -> void:
 		"room": Rooms.current_id,
 		"spawn": Rooms.spawn_name,
 		"lit_lamps": Game.lit_lamps,
+		"seen_triggers": Game.seen_triggers,
 		"rooms": {},
 	}
 	for id in Rooms.data:
@@ -38,6 +39,7 @@ func load_game() -> bool:
 	Rooms.current_id = str(payload.get("room", ""))
 	Rooms.spawn_name = str(payload.get("spawn", "start"))
 	Game.lit_lamps.assign(payload.get("lit_lamps", []))
+	Game.seen_triggers.assign(payload.get("seen_triggers", []))
 	Rooms.data.clear()
 	
 	for id in payload.get("rooms", {}):

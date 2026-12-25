@@ -6,11 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://cssu6nluli2xi" path="res://scenes/ui/hud.tscn" id="4_hud"]
 [ext_resource type="Script" uid="uid://cyb3qcgqbbfj1" path="res://scripts/combat/hurtbox.gd" id="4_t5ptc"]
 [ext_resource type="PackedScene" uid="uid://cgappgp7d0l3x" path="res://scenes/ui/room_card.tscn" id="5_card"]
-[ext_resource type="Shader" uid="uid://dvyhxo5pq45ns" path="res://shaders/act_palette.gdshader" id="8_palette"]
 [ext_resource type="Script" uid="uid://bp40ryvfwacdg" path="res://scripts/combat/hitbox.gd" id="7_bq33v"]
+[ext_resource type="Shader" uid="uid://dvyhxo5pq45ns" path="res://shaders/act_palette.gdshader" id="8_palette"]
 [ext_resource type="Script" uid="uid://dyqcjqe6ytufy" path="res://scripts/systems/photo_mode.gd" id="9_photo"]
 [ext_resource type="PackedScene" uid="uid://caveparallax1" path="res://scenes/world/cave_parallax.tscn" id="10_parallax"]
 [ext_resource type="Shader" uid="uid://c8jy7s4trgy4x" path="res://shaders/crt.gdshader" id="11_crt"]
+[ext_resource type="PackedScene" uid="uid://storybox1q2" path="res://scenes/ui/story_box.tscn" id="15_story"]
+[ext_resource type="PackedScene" uid="uid://pausemenu7k3" path="res://scenes/ui/pause_menu.tscn" id="16_pause"]
+[ext_resource type="PackedScene" uid="uid://bossbar1x7" path="res://scenes/ui/boss_bar.tscn" id="17_bossbar"]
 
 [sub_resource type="RectangleShape2D" id="player_shape"]
 size = Vector2(52, 108)
@@ -20,9 +23,13 @@ size = Vector2(120, 90)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_palette"]
 shader = ExtResource("8_palette")
+shader_parameter/act_tint = Color(0.051, 0.102, 0.071, 1)
+shader_parameter/tint_strength = 0.45
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
 shader = ExtResource("11_crt")
+shader_parameter/scanline_strength = 0.14
+shader_parameter/vignette_strength = 0.25
 
 [node name="World" type="Node2D" unique_id=1440560772]
 script = ExtResource("1_world")
@@ -39,9 +46,10 @@ script = ExtResource("2_player")
 shape = SubResource("player_shape")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="Player" unique_id=563615108]
+texture_filter = 1
 position = Vector2(0, -7)
 scale = Vector2(2.4, 2.4)
-texture_filter = 1
+
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1848296688]
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
@@ -76,10 +84,10 @@ shape = SubResource("attack_shape")
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1907944589]
 color = Color(0.145, 0.161, 0.212, 1)
 
-[node name="PaletteLayer" type="CanvasLayer" parent="."]
+[node name="PaletteLayer" type="CanvasLayer" parent="." unique_id=203335539]
 layer = 5
 
-[node name="PaletteRect" type="ColorRect" parent="PaletteLayer"]
+[node name="PaletteRect" type="ColorRect" parent="PaletteLayer" unique_id=1826393142]
 material = SubResource("ShaderMaterial_palette")
 anchors_preset = 15
 anchor_right = 1.0
@@ -94,16 +102,16 @@ layer = 10
 [node name="RoomCard" parent="." unique_id=990592992 instance=ExtResource("5_card")]
 layer = 12
 
-[node name="PhotoCamera" type="Camera2D" parent="."]
+[node name="PhotoCamera" type="Camera2D" parent="." unique_id=2207675]
 script = ExtResource("9_photo")
 hud_path = NodePath("../HUD")
 
-[node name="CaveParallax" parent="." instance=ExtResource("10_parallax")]
+[node name="CaveParallax" parent="." unique_id=632251179 instance=ExtResource("10_parallax")]
 
-[node name="CRTLayer" type="CanvasLayer" parent="."]
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=824573430]
 layer = 40
 
-[node name="CRTRect" type="ColorRect" parent="CRTLayer"]
+[node name="CRTRect" type="ColorRect" parent="CRTLayer" unique_id=970625770]
 visible = false
 material = SubResource("ShaderMaterial_crt")
 anchors_preset = 15
@@ -112,3 +120,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="StoryBox" parent="." unique_id=355793962 instance=ExtResource("15_story")]
+
+[node name="PauseMenu" parent="." unique_id=665523196 instance=ExtResource("16_pause")]
+
+[node name="BossBar" parent="." unique_id=925656667 instance=ExtResource("17_bossbar")]

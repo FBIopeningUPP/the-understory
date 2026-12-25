@@ -18,6 +18,9 @@ func _ready() -> void:
 	hp = max_hp
 	reclaim_timer.timeout.connect(_on_reclaim_tick)
 	heart.hurt.connect(_on_hurt)
+	var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+	if bb:
+		bb.start_boss("The First Warden", max_hp)
 	_start_phase(1)
 
 func _on_hurt(amount: int, _from: Vector2) -> void:
@@ -55,8 +58,13 @@ func _eat_moss_below(y_threshold: float) -> void:
 
 func take_damage(amount: int) -> void:
 	hp -= amount
+	var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+	if bb:
+		bb.update_hp(hp)
 	if hp <= 0:
 		reclaim_timer.stop()
+		if bb:
+			bb.finish_boss()
 		died.emit()
 		queue_free()
 	else:

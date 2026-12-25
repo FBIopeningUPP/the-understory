@@ -34,6 +34,9 @@ func _ready() -> void:
 	sprite.sprite_frames = sf
 	sprite.modulate = _base_tint
 	sprite.play("default")
+	var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+	if bb:
+		bb.start_boss("The Pruner", max_hp)
 
 func _on_hurt(amount: int, from: Vector2) -> void:
 	take_damage(amount, from)
@@ -112,6 +115,14 @@ func _cut_moss_under_swing() -> void:
 
 func take_damage(amount: int, from: Vector2 = Vector2.ZERO) -> void:
 	hp -= amount
+	if hp <= 0:
+		var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+		if bb:
+			bb.finish_boss()
+	else:
+		var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+		if bb:
+			bb.update_hp(hp)
 	sprite.modulate = Color(2.4, 2.2, 2.0)
 	var tw := create_tween()
 	tw.tween_property(sprite, "modulate", _base_tint, 0.16)

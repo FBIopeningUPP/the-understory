@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dd2bml3h6mvqy"]
+
+[ext_resource type="Script" uid="uid://7r2ubufoejim" path="res://scripts/objects/story_trigger.gd" id="1_trigger"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(96, 64)
+
+[node name="StoryTrigger" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_trigger")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_trigger")

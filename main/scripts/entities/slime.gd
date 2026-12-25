@@ -158,7 +158,6 @@ func _on_hurt(amount: int, from: Vector2) -> void:
 	var flash := create_tween()
 	flash.tween_property(body, "modulate", base_tint, 0.18)
 
-	# Squash-and-stretch punch on hit
 	var base_scale := Vector2(0.25, 0.25)
 	body.scale = Vector2(0.32, 0.19)
 	var sq := create_tween()

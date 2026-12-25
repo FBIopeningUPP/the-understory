@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://storybox1q2"]
+
+[ext_resource type="Script" uid="uid://cgi0hibneo68t" path="res://scripts/ui/story_box.gd" id="1_story"]
+[ext_resource type="FontFile" uid="uid://8dkh4yf4vj8l" path="res://assets/fonts/EB_Garamond/static/EBGaramond-Regular.ttf" id="2_font"]
+
+[node name="StoryBox" type="CanvasLayer"]
+process_mode = 3
+visible = false
+layer = 25
+script = ExtResource("1_story")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -210.0
+offset_right = -180.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.784, 0.706, 0.541, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+
+[node name="TextLabel" type="RichTextLabel" parent="Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_font_sizes/normal_font_size = 28
+fit_content = false
+
+[node name="HintLabel" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478, 0.478, 0.478, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "[E]"
+horizontal_alignment = 2

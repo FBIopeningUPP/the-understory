@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bossbar1x7"]
+
+[ext_resource type="Script" uid="uid://c1rvquc0y5adt" path="res://scripts/ui/boss_bar.gd" id="1_bossbar"]
+[ext_resource type="FontFile" uid="uid://8dkh4yf4vj8l" path="res://assets/fonts/EB_Garamond/static/EBGaramond-Regular.ttf" id="2_font"]
+
+[node name="BossBar" type="CanvasLayer"]
+visible = false
+layer = 15
+script = ExtResource("1_bossbar")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 320.0
+offset_top = -110.0
+offset_right = -320.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="NameLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.851, 0.8, 0.706, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+show_percentage = false

@@ -5,6 +5,7 @@ extends CanvasLayer
 func _ready() -> void:
 	visible = false
 	$Center/VBox/ResumeBtn.pressed.connect(_toggle)
+	$Center/VBox/ControlsBtn.pressed.connect(func(): $ControlsMenu.visible = true)
 	$Center/VBox/SaveBtn.pressed.connect(func(): Save.save_game())
 	$Center/VBox/QuitBtn.pressed.connect(func(): get_tree().quit())
 	$Center/VBox/ShakeCheck.toggled.connect(func(v): Game.set_setting("screen_shake", v))

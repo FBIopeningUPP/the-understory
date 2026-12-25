@@ -291,7 +291,6 @@ func _state_attack(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, dir * RUN_SPEED * 0.35, DECEL * 0.55 * delta)
 	_apply_gravity(delta)
 
-	# Keep hitbox active during the meaty middle window of each swing
 	var step_info: Dictionary = COMBO_DATA[clampi(_combo_step, 0, COMBO_MAX - 1)]
 	var total_t: float = float(step_info.time)
 	var elapsed := total_t - _attack_timer
@@ -418,7 +417,6 @@ func _start_attack(step: int = 0) -> void:
 	_combo_queued = false
 	_combo_timer = COMBO_WINDOW
 
-	# Update hitbox cleanly per combo step and reset repeat filter so every swing hits!
 	attack_box.damage = int(step_info.damage)
 	attack_box.position = Vector2(facing * float(step_info.reach), -6)
 	var rect := attack_shape.shape as RectangleShape2D
@@ -427,7 +425,6 @@ func _start_attack(step: int = 0) -> void:
 	attack_box.reset_hits()
 	attack_box.active = false
 
-	# Forward momentum lunge
 	velocity.x = facing * float(step_info.lunge)
 
 	_set_state(State.ATTACK)
@@ -450,7 +447,6 @@ func _on_attack_hit_landed(_hurtbox: Hurtbox, hit_pos: Vector2) -> void:
 	add_shake(10.5 if is_heavy else 5.5)
 	_do_hitstop(0.068 if is_heavy else 0.036)
 	_spawn_hit_sparks(hit_pos, is_heavy)
-	# Subtle crisp knockback recoil on player for weight
 	velocity.x = -facing * (120.0 if is_heavy else 65.0)
 
 func _on_hurt(amount: int, from: Vector2) -> void:

@@ -9,10 +9,10 @@ const TEX_BG_DEC := "res://assets/art/mossy_cavern/tiles/Mossy Tileset/Mossy - B
 const TEX_DEC_HAZ := "res://assets/art/mossy_cavern/tiles/Mossy Tileset/Mossy - Decorations&Hazards.png"
 
 const FLOATING_PLATFORMS := [
-	Rect2(480, 35, 1040, 452),     # plat_2w_a
-	Rect2(497, 537, 1050, 452),    # plat_2w_b
-	Rect2(437, 1094, 1562, 442),   # plat_3w
-	Rect2(20, 1536, 2014, 481),    # plat_4w
+	Rect2(480, 35, 1040, 452),
+	Rect2(497, 537, 1050, 452),
+	Rect2(437, 1094, 1562, 442),
+	Rect2(20, 1536, 2014, 481),
 ]
 
 const TILE_TOP_LEFT := Rect2(0, 0, 512, 512)
@@ -52,12 +52,12 @@ const THORNS_WIDE := Rect2(124, 960, 1476, 629)
 const THORNS_ARCH := Rect2(433, 1633, 920, 853)
 
 const FLOOR_FLORA := [
-	Rect2(97, 2640, 289, 258),     # sprout_cluster
-	Rect2(657, 2625, 274, 379),    # palm_sprout
-	Rect2(70, 3076, 357, 441),     # fernbush_1
-	Rect2(1520, 3040, 483, 481),   # tall_grass_1
-	Rect2(1599, 3618, 367, 399),   # tall_grass_2
-	Rect2(574, 3573, 369, 475),    # glow_stalks
+	Rect2(97, 2640, 289, 258),
+	Rect2(657, 2625, 274, 379),
+	Rect2(70, 3076, 357, 441),
+	Rect2(1520, 3040, 483, 481),
+	Rect2(1599, 3618, 367, 399),
+	Rect2(574, 3573, 369, 475),
 ]
 
 const VINE_TRUNKS := [
@@ -240,7 +240,6 @@ static func make_mossy_slab_visual(size: Vector2, act: int, show_top_moss: bool 
 	var root := Node2D.new()
 	var style := get_act_style(act)
 
-	# Dark inner rock core
 	var core := ColorRect.new()
 	core.position = -size * 0.5
 	core.size = size
@@ -248,7 +247,6 @@ static func make_mossy_slab_visual(size: Vector2, act: int, show_top_moss: bool 
 	core.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(core)
 
-	# Tiled mossy grass/stone cap along exposed edge
 	if size.x >= size.y:
 		var cap_h := minf(size.y * 1.35, 118.0)
 		var tile_w := maxf(cap_h * 1.15, 112.0)
@@ -267,7 +265,6 @@ static func make_mossy_slab_visual(size: Vector2, act: int, show_top_moss: bool 
 				sp.position = Vector2(cx, -size.y * 0.5 + cap_h * 0.32)
 			root.add_child(sp)
 	else:
-		# Vertical wall: mossy edge facing inward on both sides
 		var cap_w := minf(size.x * 1.15, 96.0)
 		var tile_h := maxf(cap_w * 1.15, 112.0)
 		var count := maxi(1, int(ceil(size.y / tile_h)))
@@ -296,7 +293,6 @@ static func make_animated_plant(pos: Vector2, rng: RandomNumberGenerator, act: i
 	var style := get_act_style(act)
 	anim.sprite_frames = get_plant_frames(idx)
 	var sc := rng.randf_range(0.22, 0.34) * scale_mult
-	# BlueFlower sprites are 768x768 instead of 512x512
 	if idx == 7 or idx == 8:
 		sc *= 0.68
 	anim.scale = Vector2(sc, sc)

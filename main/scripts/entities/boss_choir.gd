@@ -28,11 +28,17 @@ func _ready() -> void:
 		if lamp:
 			lamps.append(lamp)
 	snuff_timer.timeout.connect(_on_snuff_timeout)
+	var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+	if bb:
+		bb.start_boss("The Choir", ROUND_ORDERS.size())
 	_start_round()
 
 func _start_round() -> void:
 	if current_round >= ROUND_ORDERS.size():
 		snuff_timer.stop()
+		var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+		if bb:
+			bb.finish_boss()
 		died.emit()
 		queue_free()
 		return
@@ -70,6 +76,9 @@ func on_lamp_lit(lamp: Node) -> void:
 		step_index += 1
 		if step_index >= ROUND_ORDERS[current_round].size():
 			current_round += 1
+			var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+			if bb:
+				bb.update_hp(ROUND_ORDERS.size() - current_round)
 			_start_round()
 	else:
 		_on_wrong_order()

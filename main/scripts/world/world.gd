@@ -30,3 +30,12 @@ func _ready() -> void:
 	Rooms.set_holder($RoomHolder)
 	Save.load_game()
 	Rooms.goto_room(Rooms.current_id if Rooms.current_id != "" else "act1_r01", Rooms.spawn_name)
+
+func _camera_apply_bounds(half_w: float = 960, half_h: float = 540) -> void:
+	var cam := get_viewport().get_camera_2d()
+	if not cam:
+		return
+	cam.limit_left = int(-half_w)
+	cam.limit_right = int(half_w)
+	cam.limit_top = int(-half_h)
+	cam.limit_bottom = int(half_h)

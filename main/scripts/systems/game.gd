@@ -41,6 +41,45 @@ const ACT_LAMPS := {
 	3: ["lamp_3_01", "lamp_3_02", "lamp_3_03"],
 }
 
+var seen_triggers: Array[String] = []
+
+const SETTINGS_PATH := "user://settings.cfg"
+
+var volume_db: float = 0
+
+func _ready() -> void:
+	load_settings()
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("game", "screen_shake", screen_shake)
+	cfg.set_value("game", "no_flash", no_flash)
+	cfg.set_value("game", "cut_counter_always_visible", cut_counter_always_visible)
+	cfg.set_value("game", "darkness_floor", darkness_floor)
+	cfg.set_value("game", "crt_enabled", crt_enabled)
+	cfg.set_value("game", "volume_db", volume_db)
+	cfg.save(SETTINGS_PATH)
+
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK:
+		return
+	screen_shake = cfg.get_value("game", "screen_shake", true)
+	no_flash = cfg.get_value("game", "no_flash", false)
+	cut_counter_always_visible = cfg.get_value("game", "cut_counter_always_visible", false)
+	darkness_floor = cfg.get_value("game", "darkness_floor", 0.10)
+	crt_enabled = cfg.get_value("game", "crt_enabled", false)
+	volume_db = cfg.get_value("game", "volume_db", 0)
+	AudioServer.set_bus_volume_db(0, volume_db)
+
+func has_seen_trigger(id: String) -> bool:
+	return id in seen_triggers
+
+func mark_trigger_seen(id: String) -> void:
+	if not id in seen_triggers:
+		seen_triggers.append(id)
+
 func is_secret_unlocked(act: int) -> bool:
 	var required: Array = ACT_LAMPS.get(act, [])
 	for id in required:
@@ -93,6 +132,7 @@ func show_inscription(text: String) -> void:
 func set_setting(key: String, value: Variant) -> void:
 	set(key, value)
 	settings_changed.emit()
+	save_settings()
 
 func record_split(act: int) -> void:
 	if not act_splits.has(act):
