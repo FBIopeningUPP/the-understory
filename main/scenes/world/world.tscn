@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://storybox1q2" path="res://scenes/ui/story_box.tscn" id="15_story"]
 [ext_resource type="PackedScene" uid="uid://pausemenu7k3" path="res://scenes/ui/pause_menu.tscn" id="16_pause"]
 [ext_resource type="PackedScene" uid="uid://bossbar1x7" path="res://scenes/ui/boss_bar.tscn" id="17_bossbar"]
+[ext_resource type="PackedScene" uid="uid://mbientpart1" path="res://scenes/world/ambient_particles.tscn" id="18_ambient"]
 
 [sub_resource type="RectangleShape2D" id="player_shape"]
 size = Vector2(52, 108)
@@ -126,3 +127,18 @@ mouse_filter = 2
 [node name="PauseMenu" parent="." unique_id=665523196 instance=ExtResource("16_pause")]
 
 [node name="BossBar" parent="." unique_id=925656667 instance=ExtResource("17_bossbar")]
+
+[node name="AmbientParticles" parent="." unique_id=1405276535 instance=ExtResource("18_ambient")]
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1275031161]
+layer = 50
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer" unique_id=164691306]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.031, 0.039, 1)

@@ -17,6 +17,8 @@ func set_act_palette(act: int) -> void:
 	$CanvasModulate.color = style.ambient
 	if has_node("CaveParallax"):
 		$CaveParallax.set_act(act)
+	if has_node("AmbientParticles"):
+		$AmbientParticles.set_act(act)
 	if _current_act != act:
 		_current_act = act
 		AudioManager.set_act_audio(act)
@@ -39,3 +41,17 @@ func _camera_apply_bounds(half_w: float = 960, half_h: float = 540) -> void:
 	cam.limit_right = int(half_w)
 	cam.limit_top = int(-half_h)
 	cam.limit_bottom = int(half_h)
+
+var _transitioning: bool = false
+
+func fade_transition(on_mid: Callable, out_time: float = 0.22, in_time: float = 0.35) -> void:
+	if _transitioning:
+		return
+	_transitioning = true
+	var rect := $TransitionLayer/FadeRect as ColorRect
+	var tw := create_tween()
+	tw.tween_property(rect, "modulate:a", 1, out_time)
+	tw.tween_callback(on_mid)
+	tw.tween_interval(0.06)
+	tw.tween_property(rect, "modulate:a", 0, in_time)
+	tw.tween_callback(func(): _transitioning = false)
