@@ -91,6 +91,9 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 
 	_build_cavern_interior(geo, room_id, act, rng, is_boss, LAMP_SCENE, SLIME_SCENE, not is_sanctuary and not is_boss)
 	
+	_add_foreground_framing(geo, act, rng)
+	_build_signature_room(geo, room_id, act, rng)
+	
 	if is_boss:
 		_build_boss_arena(geo, BOSS_ROOMS[room_id], act, rng)
 
@@ -512,3 +515,39 @@ static func _build_boss_arena(container: Node2D, boss_key: String, act: int, rng
 			_add_floating_platform(container, Vector2(-320, -40), Vector2(280, 48), rng, act)
 			_add_floating_platform(container, Vector2(320, -180), Vector2(280, 48), rng, act)
 			_add_floating_platform(container, Vector2(0, -320), Vector2(320, 48), rng, act)
+
+static func _add_foreground_framing(container: Node2D, act:int, rng: RandomNumberGenerator) -> void:
+	var col := Color(0.02, 0.04, 0.03, 0.85) if act == 1 else (Color(0.05, 0.03, 0.01, 0.85) if act == 2 else Color(0.02, 0.02, 0.03, 0.9))
+	for side in [-1, 1]:
+		var pillar := ColorRect.new()
+		pillar.size = Vector2(rng.randf_range(56, 110), rng.randf_range(220, 420))
+		pillar.position = Vector2(side * HALF_W - (0 if side < 0 else pillar.size.x), CEIL_Y)
+		pillar.color = col
+		pillar.z_index = 10
+		pillar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		container.add_child(pillar)
+
+static func _build_signature_room(container: Node2D, room_id: String, act: int, rng: RandomNumberGenerator) -> bool:
+	match room_id:
+		"act1_r03":
+			for i in 4:
+				_add_floating_platform(container, Vector2(-180 + i * 120, 260 - i * 140), Vector2(220, 48), rng, act)
+			return true
+		"act2_r04":
+			_add_floating_platform(container, Vector2(0, 180), Vector2(360, 48), rng, act)
+			var knight := ColorRect.new()
+			knight.size = Vector2(54, 140)
+			knight.position = Vector2(-27, 40)
+			knight.color = Color(0.14, 0.24, 0.16, 0.92)
+			container.add_child(knight)
+			return true
+		"act2_r06":
+			for i in 3:
+				_add_floating_platform(container, Vector2(-420 + i * 420, 120), Vector2(280, 48), rng, act)
+			return true
+		"act2_r14":
+			for i in 5:
+				_add_floating_platform(container, Vector2(-560 + i * 280, 220 - (i % 2) * 140), Vector2(210, 48), rng, act)
+			return true
+		_:
+			return false
