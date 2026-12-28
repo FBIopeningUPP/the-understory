@@ -37,7 +37,6 @@ const ENTRIES := {
 			"The green strips away cleanly beneath it.",
 		],
 	},
-	# Act 2: The Shelves
 	"act2_doorway": {
 		"speaker": "",
 		"lines": [
@@ -73,7 +72,6 @@ const ENTRIES := {
 			"The room remembers which note came first.",
 		],
 	},
-	# Act 3: The Reading Room
 	"act3_first_room": {
 		"speaker": "",
 		"lines": [
@@ -95,7 +93,6 @@ const ENTRIES := {
 			"It only spread until the dark fit around it.",
 		],
 	},
-	# Secret Depth: The Margins
 	"secret_margin": {
 		"speaker": "",
 		"lines": [
@@ -107,6 +104,144 @@ const ENTRIES := {
 		"lines": [
 			"Nothing grows here.",
 			"Even the lamp stops asking for oil.",
+		],
+	},
+}
+const ROOM_ECHOES := {
+	"act1_r01": {
+		"speaker": "STONE",
+		"lines": [
+			"At the mouth there is a stone with every name from the village.",
+			"Eight wardens went down before you. None came back up to scratch the ninth.",
+		],
+	},
+	"act1_r02": {
+		"speaker": "LAMP",
+		"lines": [
+			"Keep the oil warm. Cut the moss if the flame runs thin.",
+			"Try not to look at what falls off the blade.",
+		],
+	},
+	"act1_r06": {
+		"speaker": "IRON LAMP",
+		"lines": [
+			"OSKAR.",
+			"It is bolted too low to be a sign. It is the height of a headstone.",
+		],
+	},
+	"act1_r11": {
+		"speaker": "",
+		"lines": [
+			"The air here smells like wet linen and old ink.",
+			"Something sharp is listening at the bottom of the stair.",
+		],
+	},
+	"act1_r12": {
+		"speaker": "",
+		"lines": [
+			"It does not want your blood.",
+			"It wants the green beneath your boots.",
+		],
+	},
+
+	"act2_r01": {
+		"speaker": "",
+		"lines": [
+			"The cave stops pretending to be stone.",
+			"The walls are squared off like rows of a library left to rot.",
+		],
+	},
+	"act2_r04": {
+		"speaker": "",
+		"cut_threshold": 12,
+		"lines": [
+			"A knight stands inside the moss. Still upright.",
+			"The green holds the armor together. You climb carefully.",
+		],
+		"high_cut_lines": [
+			"A knight stands inside the moss. Still upright.",
+			"You have already erased lighter people than this one.",
+		],
+	},
+	"act2_r11": {
+		"speaker": "",
+		"cut_threshold": 15,
+		"lines": [
+			"The slimes do not hunt you. They only trim what grows too wide.",
+			"The cave is keeping you tidy.",
+		],
+		"high_cut_lines": [
+			"You did the slimes' work for them.",
+			"The shelves are quieter where your blade has been.",
+		],
+	},
+	"act2_r13": {
+		"speaker": "SHELF",
+		"lines": [
+			"Eight slots hold ash and dried stem.",
+			"The ninth is already swept clean.",
+		],
+	},
+	"act2_r16": {
+		"speaker": "",
+		"lines": [
+			"Three bells. Three walls.",
+			"Listen first. The room always remembers the order.",
+		],
+	},
+
+	"act3_r01": {
+		"speaker": "",
+		"lines": [
+			"The ceiling moves when you breathe.",
+			"You are no longer inside a cave. You are inside a sentence.",
+		],
+	},
+	"act3_r05": {
+		"speaker": "",
+		"cut_threshold": 20,
+		"lines": [
+			"Every wall you lit still remembers your hand.",
+			"The dark is heavy, but it is full of names.",
+		],
+		"high_cut_lines": [
+			"The stone here is smooth where it should be green.",
+			"Whatever lived on these walls left no mark behind.",
+		],
+	},
+	"act3_r09": {
+		"speaker": "LAST LAMP",
+		"lines": [
+			"No name is scratched on this one.",
+			"Only the rim where your fingers fit.",
+		],
+	},
+	"act3_r10": {
+		"speaker": "",
+		"lines": [
+			"The first warden never left.",
+			"It only waited long enough to become the room.",
+		],
+	},
+	"act3_r11": {
+		"speaker": "STONE",
+		"lines": [
+			"You are back at the mouth.",
+			"Look at the lintel.",
+		],
+	},
+
+	"secret_01": {
+		"speaker": "",
+		"lines": [
+			"You found the folded corner of the page.",
+		],
+	},
+	"secret_06": {
+		"speaker": "",
+		"lines": [
+			"This page has nothing cut into it.",
+			"Not even a mistake.",
 		],
 	},
 }

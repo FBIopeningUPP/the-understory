@@ -49,6 +49,7 @@ var volume_db: float = 0
 
 func _ready() -> void:
 	load_settings()
+	get_tree().root.theme = UITheme.build()
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()

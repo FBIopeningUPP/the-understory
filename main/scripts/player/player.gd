@@ -60,6 +60,9 @@ var _death_timer := 0.0
 var _shake_strength := 0.0
 var _hitstop_active := false
 
+var _crumble_timer: float = 0.0
+var _crumble_cell: Vector2i = Vector2i(-999, -999)
+
 func _grid():
 	return get_tree().get_first_node_in_group("moss_grid")
 
@@ -350,28 +353,59 @@ func _state_wall_slide(delta: float) -> void:
 	if _wall_dir() == 0:
 		_set_state(State.FALL)
 
-func _state_climb(_delta: float) -> void:
+func _state_climb(delta: float) -> void:
 	var wall := _wall_dir()
-	if wall == 0:
-		_set_state(State.FALL)
-		return
 	var grid = _grid()
+	var climb_input := Input.get_axis("climb_up","climb_down")
+	
+	if wall == 0:
+		if climb_input < 0:
+			velocity.y = JUMP_FORCE * 0.5
+			velocity.x = facing * RUN_SPEED * 0.45
+			_set_state(State.JUMP)
+		else:
+			_set_state(State.FALL)
+		return
+	
 	if grid == null:
 		return
+	
 	var cell: Vector2i = grid.world_to_cell(global_position + Vector2(wall * 60, 0))
 	if not grid.is_climbable(cell):
-		_set_state(State.FALL)
+		if climb_input < 0:
+			velocity.y = JUMP_FORCE * 0.52
+			_set_state(State.JUMP)
+		else:
+			_set_state(State.FALL)
 		return
-
+	
+	var stage: int = grid.get_stage(cell)
+	
+	if stage >= 4:
+		if cell != _crumble_cell:
+			_crumble_cell = cell
+			_crumble_timer = 0.65
+		_crumble_timer -= delta
+		if _crumble_timer <= 0:
+			grid.cut(cell, true)
+			Game.shake(5, 0.1)
+			_crumble_cell = Vector2i(-999, -999)
+			_set_state(State.FALL)
+			return
+	else:
+		_crumble_cell = Vector2i(-999, -999)
+	
 	velocity.x = wall * 40
-	velocity.y = Input.get_axis("climb_up", "climb_down") * CLIMB_SPEED
-
+	velocity.y = climb_input * CLIMB_SPEED
+	
 	if Input.is_action_just_pressed("jump"):
+		var bounce: float = 1.18 if stage == 3 else 1
 		facing = -wall
-		velocity = Vector2(facing * RUN_SPEED, JUMP_FORCE * .88)
+		velocity = Vector2(facing * RUN_SPEED, JUMP_FORCE * 0.88 * bounce)
 		AudioManager.play_sfx("jump")
+		_crumble_cell = Vector2i(-999, -999)
 		_set_state(State.JUMP)
-
+	
 func _state_death(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0, DECEL * delta)
 	_apply_gravity(delta)

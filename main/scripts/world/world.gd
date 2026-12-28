@@ -28,6 +28,8 @@ func _on_room_changed(room_id: String, _epitaph: String) -> void:
 	var meta: Dictionary = Rooms.ROOM_META.get(room_id, { "act": 1 })
 	set_act_palette(int(meta.get("act", 1)))
 	_camera_apply_bounds()
+	if room_id != "act3_r12":
+		_maybe_play_room_story(room_id)
 	if room_id == "act3_r12" and not _ending_started:
 		_ending_started = true
 		Game.record_split(3)
@@ -41,7 +43,6 @@ func _on_room_changed(room_id: String, _epitaph: String) -> void:
 func _ready() -> void:
 	Rooms.room_changed.connect(_on_room_changed)
 	Rooms.set_holder($RoomHolder)
-	Save.load_game()
 	Rooms.goto_room(Rooms.current_id if Rooms.current_id != "" else "act1_r01", Rooms.spawn_name)
 
 func _camera_apply_bounds(half_w: float = 960, half_h: float = 540) -> void:
@@ -66,3 +67,22 @@ func fade_transition(on_mid: Callable, out_time: float = 0.22, in_time: float = 
 	tw.tween_interval(0.06)
 	tw.tween_property(rect, "modulate:a", 0, in_time)
 	tw.tween_callback(func(): _transitioning = false)
+
+func _maybe_play_room_story(room_id: String) -> void:
+	var key := "room_" + room_id
+	if Game.has_seen_trigger(key):
+		return
+	var entry: Dictionary = StoryLines.ROOM_ECHOES.get(room_id, {})
+	if entry.is_empty():
+		return
+	var box := get_tree().get_first_node_in_group("story_box") as StoryBox
+	if not box:
+		return
+	Game.mark_trigger_seen(key)
+	var chosen: Array = entry.get("lines", [])
+	if entry.has("high_cut_lines") and Game.cut_count >= int(entry.get("cut_threshold", 15)):
+		chosen = entry.get("high_cut_lines", chosen)
+	var lines: Array[String] = []
+	lines.assign(chosen)
+	await get_tree().create_timer(0.6).timeout
+	box.show_lines(lines, entry.get("speaker", ""))

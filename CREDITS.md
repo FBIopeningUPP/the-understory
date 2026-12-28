@@ -14,4 +14,3 @@ All external assets used in *The Understory* are human-made and free of generati
 | Kenney Interface Sounds | Kenney | https://kenney.nl/assets/interface-sounds | CC0 | yes | Menus, saves, pauses, room cards |
 | EB Garamond | Georg Duffner / Octavio Pardo (Google Fonts) | https://fonts.google.com/specimen/EB+Garamond | SIL Open Font License | yes | Lamp inscriptions, room cards, UI |
 | Godot 4 | Godot Engine Contributors | https://godotengine.org | MIT | yes | Game engine |
-| Audacity | Audacity Team | https://www.audacityteam.org | GPL | yes | Trimming audio loops to whole bars |

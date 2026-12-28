@@ -36,7 +36,7 @@ func _next_line() -> void:
 		return
 	_current_text = _queue.pop_front()
 	text_label.text = _current_text
-	text_label._visible_characters = 0
+	text_label.visible_characters = 0
 	_visible_chars = 0
 	_is_typing = true
 	hint_label.visible = false

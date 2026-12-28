@@ -55,8 +55,8 @@ func _refresh_slot_ui() -> void:
 
 func _on_continue() -> void:
 	Save.load_game()
-	get_tree().change_scene_to_file(WORLD_SCENE)
 	Game.readings_mode = false
+	get_tree().change_scene_to_file(WORLD_SCENE)
 
 func _on_new_game() -> void:
 	Game.cut_count = 0
@@ -64,11 +64,17 @@ func _on_new_game() -> void:
 	Game.lit_lamps.clear()
 	Rooms.data.clear()
 	Rooms.current_id = ""
-	get_tree().change_scene_to_file(WORLD_SCENE)
+	Game.seen_triggers.clear()
+	Game.run_time = 0.0
+	Game.timer_running = true
+	Game.act_splits.clear()
+	Game.max_hp = 5
+	Game.reset_hp()
 	Game.readings_mode = false
+	get_tree().change_scene_to_file(WORLD_SCENE)
 
 func _on_readings() -> void:
-	Game.readings_mode = false
+	Game.readings_mode = true
 	Game.cut_count = 0
 	Game.fuel = 100
 	Rooms.data.clear()
