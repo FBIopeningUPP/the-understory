@@ -65,6 +65,7 @@ func take_damage(amount: int) -> void:
 		reclaim_timer.stop()
 		if bb:
 			bb.finish_boss()
+		Game.increase_max_hp(1)
 		died.emit()
 		queue_free()
 	else:

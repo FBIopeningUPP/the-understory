@@ -2,6 +2,33 @@
 
 [ext_resource type="Script" uid="uid://fvhb1q46ys5u" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" uid="uid://8dkh4yf4vj8l" path="res://assets/fonts/EB_Garamond/static/EBGaramond-Regular.ttf" id="2_font"]
+[ext_resource type="PackedScene" uid="uid://caveparallax1" path="res://scenes/world/cave_parallax.tscn" id="3_parallax"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_empty"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_hover"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.04, 0.07, 0.05, 0.28)
+border_width_left = 2
+border_color = Color(0.82, 0.9, 0.78, 0.75)
+
+[sub_resource type="Gradient" id="Gradient_scrim"]
+offsets = PackedFloat32Array(0, 0.52, 1)
+colors = PackedColorArray(0.02, 0.03, 0.025, 0.78, 0.02, 0.03, 0.025, 0.34, 0.02, 0.03, 0.025, 0.08)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_scrim"]
+gradient = SubResource("Gradient_scrim")
+width = 512
+height = 16
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="MainMenu" type="Control"]
 anchors_preset = 15
@@ -11,56 +38,162 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="LiveBackdrop" type="SubViewportContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.031, 0.031, 0.039, 1)
+stretch = true
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="SubViewport" type="SubViewport" parent="LiveBackdrop"]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="BackdropWorld" type="Node2D" parent="LiveBackdrop/SubViewport"]
+
+[node name="CaveParallax" parent="LiveBackdrop/SubViewport/BackdropWorld" instance=ExtResource("3_parallax")]
+
+[node name="RoomHolder" type="Node2D" parent="LiveBackdrop/SubViewport/BackdropWorld"]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="LiveBackdrop/SubViewport/BackdropWorld"]
+color = Color(0.28, 0.34, 0.31, 1)
+
+[node name="Camera2D" type="Camera2D" parent="LiveBackdrop/SubViewport/BackdropWorld"]
+zoom = Vector2(1.12, 1.12)
+limit_left = -960
+limit_right = 960
+limit_top = -540
+limit_bottom = 540
+
+[node name="WarmGlow" type="PointLight2D" parent="LiveBackdrop/SubViewport/BackdropWorld"]
+position = Vector2(120, 160)
+color = Color(1, 0.86, 0.6, 1)
+energy = 1.15
+texture_scale = 5.5
+
+[node name="Scrim" type="TextureRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_scrim")
 
-[node name="VBox" type="VBoxContainer" parent="Center"]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="MenuMargin" type="MarginContainer" parent="."]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 560.0
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_bottom = 80
 
-[node name="Title" type="Label" parent="Center/VBox"]
+[node name="VBox" type="VBoxContainer" parent="MenuMargin"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="MenuMargin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.89, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 56
+theme_override_font_sizes/font_size = 64
 text = "THE UNDERSTORY"
-horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Center/VBox"]
+[node name="Subtitle" type="Label" parent="MenuMargin/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.82, 0.75, 0.82)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 22
-text = "The ninth warden."
-horizontal_alignment = 1
+text = "the ninth warden"
 
-[node name="SlotBtn" type="Button" parent="Center/VBox"]
+[node name="Spacer" type="Control" parent="MenuMargin/VBox"]
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-text = "Slot 1"
 
-[node name="ContinueBtn" type="Button" parent="Center/VBox"]
+[node name="ContinueBtn" type="Button" parent="MenuMargin/VBox"]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.86, 0.88, 0.82, 0.86)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_disabled_color = Color(0.65, 0.68, 0.63, 0.34)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBox_empty")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBox_empty")
 text = "Continue"
+alignment = 0
 
-[node name="NewGameBtn" type="Button" parent="Center/VBox"]
+[node name="NewGameBtn" type="Button" parent="MenuMargin/VBox"]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.86, 0.88, 0.82, 0.86)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.98, 0.9, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBox_empty")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_btn_hover")
 text = "New Descent"
+alignment = 0
 
-[node name="ReadingsBtn" type="Button" parent="Center/VBox"]
+[node name="ReadingsBtn" type="Button" parent="MenuMargin/VBox"]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.86, 0.88, 0.82, 0.86)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.98, 0.9, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBox_empty")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_btn_hover")
 text = "Readings"
+alignment = 0
 
-[node name="QuitBtn" type="Button" parent="Center/VBox"]
+[node name="SlotBtn" type="Button" parent="MenuMargin/VBox"]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.7, 0.75, 0.69, 0.72)
+theme_override_colors/font_hover_color = Color(0.96, 0.95, 0.88, 1)
+theme_override_colors/font_focus_color = Color(0.96, 0.95, 0.88, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBox_empty")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_btn_hover")
+text = "Slot 1"
+alignment = 0
+
+[node name="SmallGap" type="Control" parent="MenuMargin/VBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="QuitBtn" type="Button" parent="MenuMargin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.74, 0.74, 0.7, 0.66)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.88, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.88, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBox_empty")
+theme_override_styles/hover = SubResource("StyleBox_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBox_btn_hover")
+theme_override_styles/focus = SubResource("StyleBox_btn_hover")
 text = "Quit"
+alignment = 0

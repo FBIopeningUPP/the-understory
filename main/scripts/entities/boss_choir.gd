@@ -27,6 +27,8 @@ func _ready() -> void:
 		var lamp := get_node_or_null(path)
 		if lamp:
 			lamps.append(lamp)
+			if lamp.has_signal("lit"):
+				lamp.lit.connect(on_lamp_lit)
 	snuff_timer.timeout.connect(_on_snuff_timeout)
 	var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
 	if bb:
@@ -39,6 +41,7 @@ func _start_round() -> void:
 		var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
 		if bb:
 			bb.finish_boss()
+		Game.increase_max_hp(1)
 		died.emit()
 		queue_free()
 		return

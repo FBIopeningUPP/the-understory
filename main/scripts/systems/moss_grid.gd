@@ -154,23 +154,6 @@ func _on_growth_tick() -> void:
 			continue
 		set_stage(cell, 1)
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_F3:
-			var total = 0
-			for x in range(
-				debug_scan_bounds.position.x,
-				debug_scan_bounds.end.x
-			):
-				for y in range(
-					debug_scan_bounds.position.y,
-					debug_scan_bounds.end.y
-				):
-					if _is_solid_cell(Vector2i(x, y)):
-						total += 1
-			print("Cut cells: ", cut_cells.size(),
-				" / Mossable cells: ", total)
-
 func to_room_data() -> RoomData:
 	var data := RoomData.new()
 	data.room_id = Game.current_room

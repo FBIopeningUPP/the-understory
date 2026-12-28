@@ -78,6 +78,7 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 
 	var is_boss := BOSS_ROOMS.has(room_id)
 	var is_sanctuary := room_id in ["act1_r01", "act1_r06", "act1_r11", "act2_r05", "act3_r09", "act3_r12"]
+	var is_signature := room_id in ["act1_r03", "act2_r04", "act2_r06", "act2_r14"]
 
 	for child in room.get_children():
 		if child.name in ["Moss", "LightField", "Spawns"]:
@@ -89,10 +90,11 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 	room.add_child(geo)
 	room.move_child(geo, 0)
 
-	_build_cavern_interior(geo, room_id, act, rng, is_boss, LAMP_SCENE, SLIME_SCENE, not is_sanctuary and not is_boss)
+	_build_cavern_interior(geo, room_id, act, rng, is_boss, LAMP_SCENE, SLIME_SCENE, not is_sanctuary and not is_boss, not is_boss and not is_signature)
 	
 	_add_foreground_framing(geo, act, rng)
-	_build_signature_room(geo, room_id, act, rng)
+	if is_signature:
+		_build_signature_room(geo, room_id, act, rng)
 	
 	if is_boss:
 		_build_boss_arena(geo, BOSS_ROOMS[room_id], act, rng)
@@ -151,11 +153,11 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 				room.add_child(b)
 			"choir":
 				var choir_lamps: Array[NodePath] = []
-				var lamp_xs := [-320, 0, 320]
+				var lamp_positions := [Vector2(-440, 144), Vector2(0, 9), Vector2(440, 144)]
 				for i in 3:
 					var l := LAMP_SCENE.instantiate()
 					l.name = "ChoirLamp%d" % i
-					l.position = Vector2(lamp_xs[i], 304)
+					l.position = lamp_positions[i]
 					l.lamp_id = "choir_lamp_%d" % i
 					l.inscription = "A note rings down the shelf."
 					room.add_child(l)
@@ -166,7 +168,7 @@ static func build_named_room(room: Node2D, room_id: String) -> void:
 				room.add_child(b)
 			"warden":
 				var b := BOSS_WARDEN_SCENE.instantiate()
-				b.position = Vector2(0, 380)
+				b.position = Vector2(0, 290)
 				room.add_child(b)
 
 	var moss := room.get_node_or_null("Moss")
@@ -200,7 +202,7 @@ static func _pick_archetype(room_id: String, act: int, is_boss: bool, rng: Rando
 		pool.append(Archetype.CHASM)
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
-static func _build_cavern_interior(container: Node2D, room_id: String, act: int, rng: RandomNumberGenerator, is_boss: bool, lamp_scene: PackedScene, slime_scene: PackedScene, spawn_enemies: bool) -> void:
+static func _build_cavern_interior(container: Node2D, room_id: String, act: int, rng: RandomNumberGenerator, is_boss: bool, lamp_scene: PackedScene, slime_scene: PackedScene, spawn_enemies: bool, add_archetype_platforms: bool = true) -> void:
 	var style := CavernArt.get_act_style(act)
 	var arch := _pick_archetype(room_id, act, is_boss, rng)
 
@@ -283,58 +285,56 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 	_add_block(container, Vector2(HALF_W + 72, 300), Vector2(64, 420), act, false, false)
 
 	var platforms: Array[Dictionary] = []
-	match arch:
-		Archetype.GLADE:
-			platforms = [
-				{ "pos": Vector2(-360, 190), "size": Vector2(300, 62) },
-				{ "pos": Vector2(0, 70), "size": Vector2(340, 64) },
-				{ "pos": Vector2(380, 180), "size": Vector2(280, 62) },
-			]
-		Archetype.TERRACES:
-			platforms = [
-				{ "pos": Vector2(-500, 210), "size": Vector2(260, 58) },
-				{ "pos": Vector2(-180, 80), "size": Vector2(290, 60) },
-				{ "pos": Vector2(180, -40), "size": Vector2(310, 60) },
-				{ "pos": Vector2(490, 120), "size": Vector2(260, 58) },
-			]
-		Archetype.CHASM:
-			platforms = [
-				{ "pos": Vector2(-520, 170), "size": Vector2(240, 58) },
-				{ "pos": Vector2(-200, 220), "size": Vector2(220, 56) },
-				{ "pos": Vector2(100, 120), "size": Vector2(260, 58) },
-				{ "pos": Vector2(430, 190), "size": Vector2(240, 58) },
-				{ "pos": Vector2(-60, -80), "size": Vector2(280, 60) },
-			]
-		Archetype.PILLARS:
-			_add_block(container, Vector2(-320, 150), Vector2(116, 480), act, false, false)
-			_add_block(container, Vector2(320, 110), Vector2(116, 560), act, false, false)
-			platforms = [
-				{ "pos": Vector2(0, 160), "size": Vector2(320, 62) },
-				{ "pos": Vector2(0, -100), "size": Vector2(280, 58) },
-			]
-		Archetype.CANOPY:
-			platforms = [
-				{ "pos": Vector2(-420, 150), "size": Vector2(360, 64) },
-				{ "pos": Vector2(420, 150), "size": Vector2(360, 64) },
-				{ "pos": Vector2(0, -20), "size": Vector2(420, 68) },
-			]
-		Archetype.ARENA:
-			platforms = [
-				{ "pos": Vector2(-480, 140), "size": Vector2(280, 58) },
-				{ "pos": Vector2(480, 140), "size": Vector2(280, 58) },
-			]
-		Archetype.SANCTUARY:
-			platforms = [
-				{ "pos": Vector2(-340, 140), "size": Vector2(300, 62) },
-				{ "pos": Vector2(340, 140), "size": Vector2(300, 62) },
-			]
+	if add_archetype_platforms:
+		match arch:
+			Archetype.GLADE:
+				platforms = [
+					{ "pos": Vector2(-380, 250), "size": Vector2(300, 56) },
+					{ "pos": Vector2(0, 125), "size": Vector2(340, 58) },
+					{ "pos": Vector2(380, 250), "size": Vector2(280, 56) },
+				]
+			Archetype.TERRACES:
+				platforms = [
+					{ "pos": Vector2(-470, 260), "size": Vector2(260, 56) },
+					{ "pos": Vector2(-160, 130), "size": Vector2(290, 56) },
+					{ "pos": Vector2(160, 10), "size": Vector2(300, 56) },
+					{ "pos": Vector2(470, 150), "size": Vector2(260, 56) },
+				]
+			Archetype.CHASM:
+				platforms = [
+					{ "pos": Vector2(-480, 250), "size": Vector2(240, 56) },
+					{ "pos": Vector2(-170, 175), "size": Vector2(230, 54) },
+					{ "pos": Vector2(140, 240), "size": Vector2(250, 56) },
+					{ "pos": Vector2(450, 175), "size": Vector2(240, 56) },
+					{ "pos": Vector2(-10, 40), "size": Vector2(280, 56) },
+				]
+			Archetype.PILLARS:
+				_add_block(container, Vector2(-320, 150), Vector2(116, 480), act, false, false)
+				_add_block(container, Vector2(320, 130), Vector2(116, 520), act, false, false)
+				platforms = [
+					{ "pos": Vector2(0, 250), "size": Vector2(320, 56) },
+					{ "pos": Vector2(0, 90), "size": Vector2(280, 56) },
+				]
+			Archetype.CANOPY:
+				platforms = [
+					{ "pos": Vector2(-390, 245), "size": Vector2(340, 58) },
+					{ "pos": Vector2(390, 245), "size": Vector2(340, 58) },
+					{ "pos": Vector2(0, 105), "size": Vector2(400, 60) },
+				]
+			Archetype.ARENA:
+				platforms = []
+			Archetype.SANCTUARY:
+				platforms = [
+					{ "pos": Vector2(-330, 250), "size": Vector2(300, 56) },
+					{ "pos": Vector2(330, 250), "size": Vector2(300, 56) },
+				]
 
 	for p in platforms:
 		var pos: Vector2 = p.pos
 		var sz: Vector2 = p.size
 		if not is_boss:
-			pos += Vector2(rng.randf_range(-42.0, 42.0), rng.randf_range(-28.0, 28.0))
-			sz.x = clampf(sz.x + rng.randf_range(-28.0, 42.0), 210.0, 440.0)
+			pos += Vector2(rng.randf_range(-28.0, 28.0), rng.randf_range(-16.0, 16.0))
+			sz.x = clampf(sz.x + rng.randf_range(-24.0, 36.0), 210.0, 440.0)
 		_add_floating_platform(container, pos, sz, rng, act)
 		if rng.randf() < 0.85:
 			var px := pos.x + rng.randf_range(-sz.x * 0.3, sz.x * 0.3)
@@ -393,7 +393,9 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 		if arch == Archetype.CHASM:
 			spike_count += 1
 		for i in spike_count:
-			var sx := rng.randf_range(-460.0, 460.0)
+			var sx := rng.randf_range(-420.0, 420.0)
+			if not _is_safe_for_hazard(sx):
+				continue
 			var sp := SPIKES_SCENE.instantiate()
 			sp.position = Vector2(sx, FLOOR_Y - 76.0)
 			container.add_child(sp)
@@ -414,11 +416,11 @@ static func _build_cavern_interior(container: Node2D, room_id: String, act: int,
 					sl.move_speed = 135.0
 				else:
 					sl.variant = 0
-				if i < platforms.size() and rng.randf() < 0.45:
+				if i < platforms.size() and rng.randf() < 0.45 and _is_safe_for_hazard(platforms[i].pos.x):
 					var pp: Vector2 = platforms[i].pos
 					sl.position = Vector2(pp.x, pp.y - 78.0)
 				else:
-					sl.position = Vector2(rng.randf_range(-420.0, 520.0), 330.0)
+					sl.position = Vector2(rng.randf_range(-380.0, 380.0), 330.0)
 				container.add_child(sl)
 
 	if lamp_scene and room_id.is_empty():
@@ -502,19 +504,19 @@ static func _add_door(parent: Node2D, pos: Vector2, target_room: String, target_
 static func _build_boss_arena(container: Node2D, boss_key: String, act: int, rng: RandomNumberGenerator) -> void:
 	match boss_key:
 		"pruner":
-			_add_floating_platform(container, Vector2(-520, 180), Vector2(300, 48), rng, act)
-			_add_floating_platform(container, Vector2(520, 180), Vector2(300, 48), rng, act)
-			_add_floating_platform(container, Vector2(0, 40), Vector2(260, 48), rng, act)
+			_add_floating_platform(container, Vector2(-500, 245), Vector2(300, 48), rng, act)
+			_add_floating_platform(container, Vector2(500, 245), Vector2(300, 48), rng, act)
+			_add_floating_platform(container, Vector2(0, 110), Vector2(280, 48), rng, act)
 		"choir":
-			_add_floating_platform(container, Vector2(-480, 190), Vector2(300, 48), rng, act) 
-			_add_floating_platform(container, Vector2(0, -10), Vector2(300, 48), rng, act)
-			_add_floating_platform(container, Vector2(480, 190), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(-440, 250), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(0, 115), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(440, 250), Vector2(280, 48), rng, act)
 		"warden":
-			_add_floating_platform(container, Vector2(-360, 260), Vector2(280, 48), rng, act) 
-			_add_floating_platform(container, Vector2(360, 120), Vector2(280, 48), rng, act)
-			_add_floating_platform(container, Vector2(-320, -40), Vector2(280, 48), rng, act)
-			_add_floating_platform(container, Vector2(320, -180), Vector2(280, 48), rng, act)
-			_add_floating_platform(container, Vector2(0, -320), Vector2(320, 48), rng, act)
+			_add_floating_platform(container, Vector2(-260, 260), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(180, 130), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(-180, 0), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(180, -130), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(0, -240), Vector2(320, 48), rng, act)
 
 static func _add_foreground_framing(container: Node2D, act:int, rng: RandomNumberGenerator) -> void:
 	var col := Color(0.02, 0.04, 0.03, 0.85) if act == 1 else (Color(0.05, 0.03, 0.01, 0.85) if act == 2 else Color(0.02, 0.02, 0.03, 0.9))
@@ -531,23 +533,24 @@ static func _build_signature_room(container: Node2D, room_id: String, act: int, 
 	match room_id:
 		"act1_r03":
 			for i in 4:
-				_add_floating_platform(container, Vector2(-180 + i * 120, 260 - i * 140), Vector2(220, 48), rng, act)
+				_add_floating_platform(container, Vector2(-240 + i * 180, 255 - i * 130), Vector2(230, 48), rng, act)
 			return true
 		"act2_r04":
-			_add_floating_platform(container, Vector2(0, 180), Vector2(360, 48), rng, act)
+			_add_floating_platform(container, Vector2(0, 250), Vector2(360, 48), rng, act)
 			var knight := ColorRect.new()
 			knight.size = Vector2(54, 140)
-			knight.position = Vector2(-27, 40)
+			knight.position = Vector2(-27, 86)
 			knight.color = Color(0.14, 0.24, 0.16, 0.92)
 			container.add_child(knight)
 			return true
 		"act2_r06":
-			for i in 3:
-				_add_floating_platform(container, Vector2(-420 + i * 420, 120), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(-420, 245), Vector2(280, 48), rng, act)
+			_add_floating_platform(container, Vector2(0, 185), Vector2(300, 48), rng, act)
+			_add_floating_platform(container, Vector2(420, 245), Vector2(280, 48), rng, act)
 			return true
 		"act2_r14":
 			for i in 5:
-				_add_floating_platform(container, Vector2(-560 + i * 280, 220 - (i % 2) * 140), Vector2(210, 48), rng, act)
+				_add_floating_platform(container, Vector2(-480 + i * 240, 255 - (i % 2) * 120), Vector2(220, 48), rng, act)
 			return true
 		_:
 			return false

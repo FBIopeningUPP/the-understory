@@ -120,6 +120,7 @@ func take_damage(amount: int, from: Vector2 = Vector2.ZERO) -> void:
 		var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
 		if bb:
 			bb.finish_boss()
+		Game.increase_max_hp(1)
 	else:
 		var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
 		if bb:

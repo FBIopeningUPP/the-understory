@@ -1,5 +1,7 @@
 extends Area2D
 
+signal lit(lamp: Node)
+
 @export var lamp_id: String = "lamp_01"
 @export_multiline var inscription: String = "Oskar. kept the third star"
 
@@ -33,6 +35,7 @@ func _light_lamp() -> void:
 	Save.save_game()
 	_update_visuals()
 	_read_inscription()
+	lit.emit(self)
 
 func _read_inscription() -> void:
 	Game.show_inscription(inscription)

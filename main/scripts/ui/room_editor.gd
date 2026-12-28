@@ -61,7 +61,6 @@ func _apply_brush_at(screen_pos: Vector2) -> void:
 
 func _on_save_pressed() -> void:
 	Save.save_game()
-	print("room state saved form editor")
 
 func _on_generate_pressed() -> void:
 	var seed_text: String = ($Panel/HBox/SeedInput as LineEdit).text.strip_edges()

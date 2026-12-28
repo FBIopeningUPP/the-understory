@@ -8,6 +8,7 @@ const ACT_PALETTES := {
 }
 
 var _current_act: int = -1
+var _ending_started: bool = false
 
 func set_act_palette(act: int) -> void:
 	var rect := $PaletteLayer/PaletteRect as ColorRect
@@ -26,6 +27,16 @@ func set_act_palette(act: int) -> void:
 func _on_room_changed(room_id: String, _epitaph: String) -> void:
 	var meta: Dictionary = Rooms.ROOM_META.get(room_id, { "act": 1 })
 	set_act_palette(int(meta.get("act", 1)))
+	_camera_apply_bounds()
+	if room_id == "act3_r12" and not _ending_started:
+		_ending_started = true
+		Game.record_split(3)
+		Game.timer_running = false
+		AudioManager.stop_music()
+		var tw := create_tween()
+		tw.tween_interval(2.0)
+		tw.tween_property($TransitionLayer/FadeRect, "modulate:a", 1.0, 2.0)
+		tw.tween_callback(func(): get_tree().change_scene_to_file("res://scenes/ui/ending.tscn"))
 
 func _ready() -> void:
 	Rooms.room_changed.connect(_on_room_changed)
