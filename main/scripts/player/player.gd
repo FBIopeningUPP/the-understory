@@ -66,12 +66,21 @@ var _crumble_cell: Vector2i = Vector2i(-999, -999)
 func _grid():
 	return get_tree().get_first_node_in_group("moss_grid")
 
-const ANIM_DIRS := {
-	"idle": "Idle", "run": "Run", "jump": "Jump", "fall": "Fall",
-	"attack_1": "Attack1", "attack_2": "Attack2", "attack_3": "Attack3",
-	"block": "Block", "block_idle": "BlockIdle", "roll": "Roll",
-	"wall_slide": "WallSlide", "ledge_grab": "LedgeGrab",
-	"hurt": "Hurt", "death": "Death",
+const ANIM_SPECS := {
+	"idle": ["Idle", "HeroKnight_Idle", 8],
+	"run": ["Run", "HeroKnight_Run", 10],
+	"jump": ["Jump", "HeroKnight_Jump", 3],
+	"fall": ["Fall", "HeroKnight_Fall", 4],
+	"attack_1": ["Attack1", "HeroKnight_Attack1", 6],
+	"attack_2": ["Attack2", "HeroKnight_Attack2", 6],
+	"attack_3": ["Attack3", "HeroKnight_Attack3", 8],
+	"block": ["Block", "HeroKnight_Block", 5],
+	"block_idle": ["BlockIdle", "HeroKnight_Block Idle", 8],
+	"roll": ["Roll", "HeroKnight_Roll", 9],
+	"wall_slide": ["WallSlide", "HeroKnight_Slide", 5],
+	"ledge_grab": ["LedgeGrab", "HeroKnight_Grab Ledge", 5],
+	"hurt": ["Hurt", "HeroKnight_Hurt", 3],
+	"death": ["Death", "HeroKnight_Death", 10],
 }
 const ANIM_BASE := "res://assets/art/hero_knight/Sprites/HeroKnight/"
 
@@ -89,7 +98,7 @@ func _build_frames() -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	if sf.has_animation("default"):
 		sf.remove_animation("default")
-	for anim in ANIM_DIRS:
+	for anim in ANIM_SPECS:
 		sf.add_animation(anim)
 		var spd := 12.0
 		if anim in ["attack_1", "attack_2"]:
@@ -100,23 +109,13 @@ func _build_frames() -> SpriteFrames:
 			spd = 18.0
 		sf.set_animation_speed(anim, spd)
 		sf.set_animation_loop(anim, anim in ["idle", "run", "block_idle", "ledge_grab"])
-		var dir: String = ANIM_BASE + ANIM_DIRS[anim]
-		var files: Array[String] = []
-		var d := DirAccess.open(dir)
-		if d:
-			for f in d.get_files():
-				if f.ends_with(".png"):
-					files.append(f)
-		files.sort_custom(func(a, b): return _frame_no(a) < _frame_no(b))
-		for f in files:
-			var tex := load(dir + "/" + f) as Texture2D
+		var spec: Array = ANIM_SPECS[anim]
+		for i in int(spec[2]):
+			var path := "%s%s/%s_%d.png" % [ANIM_BASE, spec[0], spec[1], i]
+			var tex := load(path) as Texture2D
 			if tex:
 				sf.add_frame(anim, tex)
 	return sf
-
-func _frame_no(file_name: String) -> int:
-	var base := file_name.get_basename()
-	return int(base.substr(base.rfind("_") + 1))
 
 func _sync_anim() -> void:
 	var want := "idle"

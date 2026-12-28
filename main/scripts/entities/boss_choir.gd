@@ -91,17 +91,29 @@ func _on_wrong_order() -> void:
 	if player:
 		slab_dropped.emit(player.global_position + Vector2(0, -400))
 	step_index = 0
+	Game.shake(10, 0.22)
+	AudioManager.play_sfx("block", 0.08, -2)
 	_reset_all_lamps()
 
 func _on_snuff_timeout() -> void:
 	if showing_sequence or step_index == 0:
 		snuff_timer.start(snuff_interval)
 		return
-	step_index = maxi(step_index - 1, 0)
-	var last_idx: int = ROUND_ORDERS[current_round][step_index]
-	if last_idx < lamps.size():
-		lamps[last_idx].is_lit = false
-		lamps[last_idx]._update_visuals()
+	var target_idx: int = ROUND_ORDERS[current_round][maxi(step_index - 1, 0)]
+	if target_idx < lamps.size():
+		var lamp = lamps[target_idx]
+		bell_player.pitch_scale = 0.55
+		bell_player.play()
+		lamp.modulate = Color(1.6, 0.8, 0.5)
+		await get_tree().create_timer(0.35).timeout
+		lamp.modulate = Color.WHITE
+		if showing_sequence or step_index == 0:
+			snuff_timer.start(snuff_interval)
+			return
+		step_index = maxi(step_index - 1, 0)
+		lamp.is_lit = false
+		lamp._update_visuals()
+		Game.shake(4, 0.12)
 	snuff_timer.start(snuff_interval)
 
 func _reset_all_lamps() -> void:

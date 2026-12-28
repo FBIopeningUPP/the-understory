@@ -16,6 +16,7 @@ func save_game() -> void:
 		"spawn": Rooms.spawn_name,
 		"lit_lamps": Game.lit_lamps,
 		"seen_triggers": Game.seen_triggers,
+		"max_hp": Game.max_hp,
 		"rooms": {},
 	}
 	for id in Rooms.data:
@@ -40,6 +41,8 @@ func load_game() -> bool:
 	Rooms.spawn_name = str(payload.get("spawn", "start"))
 	Game.lit_lamps.assign(payload.get("lit_lamps", []))
 	Game.seen_triggers.assign(payload.get("seen_triggers", []))
+	Game.max_hp = int(payload.get("max_hp", 5))
+	Game.hp = mini(Game.hp, Game.max_hp)
 	Rooms.data.clear()
 	
 	for id in payload.get("rooms", {}):

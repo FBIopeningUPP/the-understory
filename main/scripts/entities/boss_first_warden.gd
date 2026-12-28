@@ -46,6 +46,14 @@ func _on_reclaim_tick() -> void:
 	if not moss_grid or not player:
 		return
 	
+	var heart_sprite := heart.get_node_or_null("Sprite2D") as CanvasItem
+	if heart_sprite:
+		var tw := create_tween()
+		tw.tween_property(heart_sprite, "modulate", Color(1.6, 0.4, 0.4), 0.15)
+		tw.tween_property(heart_sprite, "modulate", Color.WHITE, 0.15)
+	Game.shake(5, 0.15)
+	await get_tree().create_timer(0.3).timeout
+	
 	var target_pos := player.global_position + Vector2(randf_range(-200, 200), randf_range(-100, 100))
 	var rect := Rect2(target_pos - Vector2(128, 128), Vector2(256, 256))
 	moss_grid.cut_moss_in_rect(rect)
