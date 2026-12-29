@@ -24,9 +24,16 @@ func set_act_palette(act: int) -> void:
 		_current_act = act
 		AudioManager.set_act_audio(act)
 
+const BOSS_ROOMS := ["act1_r12", "act2_r16", "act3_r10"]
+
 func _on_room_changed(room_id: String, _epitaph: String) -> void:
 	var meta: Dictionary = Rooms.ROOM_META.get(room_id, { "act": 1 })
 	set_act_palette(int(meta.get("act", 1)))
+	if not room_id in BOSS_ROOMS:
+		var bb := get_tree().get_first_node_in_group("boss_bar") as BossBar
+		if bb and bb.visible:
+			bb.visible = false
+		AudioManager.set_act_audio(int(meta.get("act", 1)))
 	_camera_apply_bounds()
 	if room_id != "act3_r12":
 		_maybe_play_room_story(room_id)

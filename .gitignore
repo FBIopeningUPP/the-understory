@@ -1,0 +1,11 @@
+# Godot editor/import cache
+main/.godot/
+
+# Export output
+build/
+*.pck
+
+# OS / editor junk
+.DS_Store
+._*
+Thumbs.db
