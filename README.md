@@ -1,42 +1,47 @@
 # The Understory
 
-A quiet-horror 2D side-scrolling platformer, made in Godot 4.
+A quiet horror 2D platformer I made in Godot 4.
+
 ![The Understory main menu](screenshots/main_menu.png)
-At the mouth of a cave there's a stone with every warden's name cut into it. You're the ninth, sent down to keep the lamps lit. Moss only grows where someone died. Your lamp grows it, your sword cuts it for oil, and a hidden cut counter decides whether your name stays on the stone.
 
-## Features
+There's a stone at the mouth of a cave with every warden's name on it. You're the ninth, sent down to keep the lamps lit.
 
-- 40 rooms across 3 acts (The Green Stair, The Shelves, The Reading Room), plus 6 secret depth rooms in The Margins
-- A carryable lamp with a flickering flame. Hold `S` to dim it and save fuel
-- Moss grows tile by tile in 5 stages. Wet moss bounces light back, some of it is bouncy, some crumbles under you, and cuts stay cut
-- 3 slime types (Pruner, Bloater, Spore) and 3 bosses (The Pruner, The Choir, The First Warden)
-- Two endings, picked by the cut counter: under 40% or 40% and up
-- Story box echoes change depending on how much moss you've cut
-- Room editor on `F1` with pasteable seed codes, plus Readings Mode, Photo Mode (`F`), 3 save slots, a speedrun timer, key/controller remapping, and accessibility options
+The catch: moss only grows where someone has died. Your lamp makes it grow, and your sword cuts it for oil. The game quietly counts your cuts, and that decides if your name stays on the stone.
+
+## What's in it
+
+- 40 rooms in 3 acts (The Green Stair, The Shelves, The Reading Room), plus 6 secret rooms in The Margins
+- A lamp you carry around. Hold `S` to dim it and save fuel
+- Moss that grows tile by tile in 5 stages. Wet moss bounces light, some moss bounces *you*, some breaks under your feet, and cuts stay cut
+- 3 slimes (Pruner, Bloater, Spore) and 3 bosses (The Pruner, The Choir, The First Warden)
+- 2 endings: one if you cut under 40%, one if you cut 40% or more
+- Story boxes that change based on how much you've cut
+- A room editor on `F1` with seed codes you can paste
+- Also Readings Mode, Photo Mode, 3 save slots, a speedrun timer, key and controller remapping, and accessibility options
 
 ## Controls
 
-| Key | Action |
+| Key | Does |
 | :--- | :--- |
 | `A` / `D` or Arrows | Move |
-| `Space` | Jump / Wall-jump |
+| `Space` | Jump / wall jump |
 | `J` | Attack (3-hit combo) |
 | `K` | Block |
-| `L` | Roll (i-frames) |
-| `E` | Interact / Light lamp / Advance text |
+| `L` | Roll (you can't be hit mid-roll) |
+| `E` | Interact / light lamp / next text |
 | `S` (hold) | Lower and dim the lamp |
 | `F` | Photo mode |
 | `F1` | Room editor and seed generator |
-| `Esc` | Pause, settings, and controls remap |
+| `Esc` | Pause, settings, remap controls |
 
-## Running the game
+## How to run it
 
-Open `main/project.godot` in Godot 4.7 and hit F5.
+Open `main/project.godot` in Godot 4.7 and press F5.
 
-## Assets and credits
+## Credits
 
-Every art, audio, and font pack here is free and made by people, not generated. Full attribution and licences are in [CREDITS.md](CREDITS.md).
+All the art, audio and fonts are free packs made by real people, not AI. Full credits and licences are in [CREDITS.md](CREDITS.md).
 
-## AI usage
+## Did I use AI?
 
-Yep, I used some. It helped me fix bugs and broken Godot scenes, wire up the mossy cavern assets and parallax and the procedural room generator across the 46 rooms, and clean up code.
+Yep, some. It helped me fix bugs and broken Godot scenes, set up the mossy cave assets, parallax and the procedural room generator for the 46 rooms, and clean up code.
